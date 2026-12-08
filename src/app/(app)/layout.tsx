@@ -11,7 +11,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <Link href="/" className="font-bold">🏠 APPTarefas</Link>
           <nav className="hidden gap-4 text-sm sm:flex">
-            <Link href="/" className="hover:text-indigo-600">Início</Link>
+            <Link href="/" className="hover:text-indigo-600">Semana</Link>
+            <Link href="/tarefas/nova" className="hover:text-indigo-600">Nova tarefa</Link>
             <Link href="/perfil" className="hover:text-indigo-600">Perfil</Link>
           </nav>
           <Suspense fallback={<span className="size-9 animate-pulse rounded-full bg-slate-200" />}>
@@ -25,8 +26,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-xs sm:hidden">
-        <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Início</Link>
+      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-3 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-xs sm:hidden">
+        <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Semana</Link>
+        <Link href="/tarefas/nova" className="flex flex-col items-center py-2"><span className="text-xl">➕</span>Nova</Link>
         <Link href="/perfil" className="flex flex-col items-center py-2"><span className="text-xl">👤</span>Perfil</Link>
       </nav>
     </div>

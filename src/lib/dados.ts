@@ -25,7 +25,8 @@ export const getEu = cache(async () => {
     .eq("id", uid)
     .single<Perfil>();
 
-  if (!perfil) redirect("/login");
+  // Sessão de uma conta apagada: encerra a sessão para não ficar em loop com /login.
+  if (!perfil) redirect("/auth/signout");
   return { supabase, perfil };
 });
 
@@ -37,3 +38,18 @@ export function formatarCodigo(code: string) {
 export function xpDoNivel(nivel: number) {
   return 50 * (nivel - 1) ** 2;
 }
+
+export type Membro = Pick<Perfil, "id" | "display_name" | "avatar" | "level" | "xp">;
+
+// Membros do lar (ou só você, se ainda não tiver lar).
+export const getMembros = cache(async (): Promise<Membro[]> => {
+  const { supabase, perfil } = await getEu();
+  if (!perfil.household_id) return [perfil];
+  const { data } = await supabase
+    .from("profiles")
+    .select("id, display_name, avatar, level, xp")
+    .eq("household_id", perfil.household_id)
+    .order("created_at")
+    .returns<Membro[]>();
+  return data?.length ? data : [perfil];
+});

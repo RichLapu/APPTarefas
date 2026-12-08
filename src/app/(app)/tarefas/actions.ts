@@ -1,0 +1,72 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { CATEGORIAS, ehDataValida } from "@/lib/tarefas";
+
+export type EstadoTarefa = { erro?: string };
+
+function lerFormulario(form: FormData) {
+  const title = String(form.get("titulo") ?? "").trim();
+  const description = String(form.get("descricao") ?? "").trim() || null;
+  const category = String(form.get("categoria") ?? "geral");
+  const points = Number(form.get("pontos") ?? 10);
+  const due_date = String(form.get("data") ?? "");
+  const due_time = String(form.get("hora") ?? "") || null;
+  const assigned_to = String(form.get("responsavel") ?? "");
+
+  if (!title) return { erro: "Dê um nome para a tarefa." };
+  if (title.length > 120) return { erro: "Nome muito longo (máx. 120)." };
+  if (!CATEGORIAS.some((c) => c.id === category)) return { erro: "Categoria inválida." };
+  if (!Number.isInteger(points) || points < 1 || points > 50) return { erro: "Pontos inválidos." };
+  if (!ehDataValida(due_date)) return { erro: "Escolha uma data." };
+  if (due_time && !/^\d{2}:\d{2}$/.test(due_time)) return { erro: "Horário inválido." };
+  if (!assigned_to) return { erro: "Escolha quem vai fazer." };
+
+  return { dados: { title, description, category, points, due_date, due_time, assigned_to } };
+}
+
+function traduzir(msg: string) {
+  if (/row-level security/i.test(msg)) return "Você só pode criar tarefas para pessoas do seu lar.";
+  return msg;
+}
+
+export async function criarTarefa(_: EstadoTarefa, form: FormData): Promise<EstadoTarefa> {
+  const r = lerFormulario(form);
+  if ("erro" in r) return { erro: r.erro };
+  const supabase = await createClient();
+  const { error } = await supabase.from("tasks").insert(r.dados);
+  if (error) return { erro: traduzir(error.message) };
+  revalidatePath("/");
+  redirect(`/?semana=${r.dados.due_date}`);
+}
+
+export async function editarTarefa(_: EstadoTarefa, form: FormData): Promise<EstadoTarefa> {
+  const id = String(form.get("id") ?? "");
+  const r = lerFormulario(form);
+  if ("erro" in r) return { erro: r.erro };
+  const supabase = await createClient();
+  const { error } = await supabase.from("tasks").update(r.dados).eq("id", id);
+  if (error) return { erro: traduzir(error.message) };
+  revalidatePath("/");
+  redirect(`/?semana=${r.dados.due_date}`);
+}
+
+export async function alternarConclusao(id: string, concluir: boolean) {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("tasks")
+    .update({ status: concluir ? "done" : "pending" })
+    .eq("id", id);
+  if (error) return { erro: "Não foi possível atualizar a tarefa." };
+  revalidatePath("/", "layout");
+  return {};
+}
+
+export async function excluirTarefa(form: FormData) {
+  const supabase = await createClient();
+  await supabase.from("tasks").delete().eq("id", String(form.get("id")));
+  revalidatePath("/");
+  redirect("/");
+}
