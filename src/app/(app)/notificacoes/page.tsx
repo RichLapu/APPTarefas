@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getEu } from "@/lib/dados";
 import { marcarTodasComoLidas } from "./actions";
+import { LimparNotificacoes } from "./limpar";
 
 // Página por usuário: pode esperar os dados (mostra o loading.tsx).
 export const instant = false;
@@ -69,11 +70,14 @@ export default async function NotificacoesPage() {
     <>
       <div className="flex items-center justify-between">
         <h1 className="text-lg font-bold">Notificações</h1>
-        {naoLidas > 0 && (
-          <form action={marcarTodasComoLidas}>
-            <button className="text-sm text-blue-600 hover:underline">Marcar todas como lidas</button>
-          </form>
-        )}
+        <div className="flex items-center gap-4">
+          {naoLidas > 0 && (
+            <form action={marcarTodasComoLidas}>
+              <button className="text-sm text-blue-600 hover:underline">Marcar como lidas</button>
+            </form>
+          )}
+          {lista.length > 0 && <LimparNotificacoes />}
+        </div>
       </div>
 
       {lista.length === 0 ? (

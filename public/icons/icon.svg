@@ -1,5 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2563eb"/>
-  <path d="M256 104 88 244h48v156h240V244h48z" fill="#fff"/>
-  <path d="m196 312 40 40 84-92" fill="none" stroke="#2563eb" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect id="bg" width="512" height="512" rx="120" fill="url(#fundo)"/>
+  <g id="simbolo">
+    <!-- brilho suave atrás da casa -->
+    <circle cx="256" cy="276" r="190" fill="#fff" opacity="0.08"/>
+    <!-- casa com cantos arredondados -->
+    <path d="M256 132 384 236V376H128V236Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/>
+    <!-- check -->
+    <path d="m198 300 40 40 78-86" fill="none" stroke="url(#check)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- estrelinha (pontos e conquistas) -->
+    <path d="M394 92c6 26 14 34 40 40-26 6-34 14-40 40-6-26-14-34-40-40 26-6 34-14 40-40Z" fill="#fde047"/>
+  </g>
 </svg>

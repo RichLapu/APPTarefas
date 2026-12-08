@@ -21,7 +21,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     <main className="flex flex-1 items-center justify-center p-4">
       <div className="w-full max-w-sm space-y-6 rounded-3xl bg-white p-7 shadow-[0_4px_24px_-6px_rgb(15_23_42/0.10)] ring-1 ring-slate-100">
         <div className="text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-blue-600 text-2xl text-white shadow-lg shadow-blue-600/30">✓</div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG pequeno e estático */}
+          <img src="/icons/icon.svg" alt="" width={64} height={64} className="mx-auto size-16 rounded-[18px] shadow-lg shadow-indigo-600/30" />
           <h1 className="mt-3 text-2xl font-bold tracking-tight">Nossas Tarefas</h1>
           <p className="text-sm text-slate-500">As tarefas da casa, divididas e com pontos.</p>
         </div>

@@ -44,3 +44,11 @@ export async function enviarTeste() {
   if (error) return { erro: error.message };
   return {};
 }
+
+export async function limparNotificacoes() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const { error } = await supabase.from("notifications").delete().eq("user_id", data!.claims.sub);
+  revalidatePath("/", "layout");
+  return error ? { erro: "Não foi possível limpar. Tente de novo." } : {};
+}

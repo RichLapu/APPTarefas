@@ -10,7 +10,13 @@ export const metadata: Metadata = {
   description: "Tarefas domésticas divididas entre a família, com pontos e conquistas.",
   applicationName: "Nossas Tarefas",
   appleWebApp: { capable: true, title: "Nossas Tarefas", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {

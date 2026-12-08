@@ -14,7 +14,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <AoVivo />
       <header className="sticky top-0 z-10 border-b border-slate-100 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight"><span className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-base text-white shadow-md shadow-blue-600/30">✓</span>Nossas Tarefas</Link>
+          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">{/* eslint-disable-next-line @next/next/no-img-element -- SVG pequeno e estático */}
+          <img src="/icons/icon.svg" alt="" width={32} height={32} className="size-8 rounded-[10px] shadow-md shadow-indigo-600/30" />Nossas Tarefas</Link>
           <div className="flex items-center gap-3">
             <BotaoTema />
             <Suspense fallback={<span className="text-xl">🔔</span>}>
