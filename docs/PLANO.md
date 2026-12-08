@@ -1,0 +1,39 @@
+# APPTarefas — Plano do projeto
+
+App web (PWA) para um casal ou uma família dividir as tarefas domésticas da semana, com notificações e gamificação.
+
+**Stack:** Next.js 16 (React 19, TypeScript, Tailwind) na Vercel · Supabase (Postgres, Auth, pg_cron) · Web Push.
+
+## Decisões de arquitetura
+
+| Tema | Decisão | Por quê |
+|---|---|---|
+| Login | Supabase Auth: e-mail/senha, Google e GitHub | Tudo nativo no Supabase, sem servidor extra |
+| Vínculo | Cada conta tem um código único (ex.: `K7Q2-9XMA`). A pessoa digita o código de alguém do lar, o dono do código recebe o pedido e aceita, e quem pediu entra no lar | Atende "enviar código e o outro aceitar", evita vínculo sem consentimento e serve para casal ou família |
+| Modelo de dados | "Lar" (`households`) com até 10 membros e um dono (quem criou), que pode remover membros | Funciona para casal, família ou república |
+| Segurança | RLS em todas as tabelas: cada pessoa só vê dados do próprio lar | A chave pública fica no navegador; quem protege os dados é o banco |
+| Pontos e conquistas | Calculados por gatilhos no banco | O usuário não consegue "se dar" pontos pelo navegador |
+| Notificações | Fila na tabela `notifications` (preenchida por gatilhos) + envio por Web Push | Funciona no celular com o app instalado, sem custo |
+| Cron | `pg_cron` do Supabase chamando uma rota da Vercel a cada poucos minutos | O cron da Vercel no plano gratuito roda só 1×/dia |
+| Mobile | PWA: manifesto, ícones e botão "Adicionar à tela inicial" | Um único código para computador e celular |
+
+## Fases
+
+1. **Base** — banco (tabelas, RLS, gatilhos), login (3 formas), perfil com código, vínculo entre membros do lar, manifesto PWA.
+2. **Tarefas** — criar/agendar para si ou para qualquer membro do lar, visão da semana, marcar como feita, categorias e pontos por tarefa.
+3. **Notificações** — Web Push (permissão, service worker), cron de envio, lembrete de tarefas do dia e atrasadas.
+4. **Gamificação** — XP, níveis, conquistas, sequência de dias (streak), placar semanal do lar.
+5. **Perfil e avatar** — avatar simples (cor, emoji/rosto, acessórios desbloqueados por nível), estatísticas.
+6. **LGPD e publicação** — página de privacidade, exportar/excluir conta, deploy na Vercel.
+
+## Sugestões de melhoria (para decidir depois)
+
+- **Tarefas recorrentes** (ex.: "lavar louça" toda segunda e quinta) — provavelmente o recurso mais útil no dia a dia.
+- **Rodízio automático** de tarefas recorrentes entre os membros.
+- **Perfil infantil**: tarefas mais simples e prêmios aprovados pelos pais.
+- **Recompensas personalizadas**: o lar cadastra prêmios reais ("escolher o filme", "jantar fora") que custam pontos.
+- **Placar semanal** com resumo no domingo por notificação.
+- **Pedido de troca**: "pode fazer essa por mim?" com aceitar/recusar.
+- **Foto de comprovação** opcional ao concluir (Supabase Storage).
+- **Modo escuro** e tema por usuário.
+- **Lista de compras** compartilhada (reaproveita quase todo o modelo de tarefas).
