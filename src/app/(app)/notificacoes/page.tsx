@@ -22,6 +22,7 @@ const ICONES: Record<string, string> = {
   task_assigned: "📥",
   task_done: "✅",
   recurring_created: "🔁",
+  weekly_summary: "🏆",
   partner_request: "🤝",
   partner_accepted: "🏠",
   level_up: "⭐",
