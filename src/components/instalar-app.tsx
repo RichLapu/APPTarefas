@@ -55,21 +55,21 @@ export function InstalarApp() {
   }
 
   return (
-    <div className="flex items-start gap-3 rounded-2xl bg-indigo-600 p-4 text-sm text-white">
+    <div className="flex items-start gap-3 rounded-2xl bg-blue-600 p-4 text-sm text-white">
       <span className="text-2xl">📲</span>
       <div className="flex-1">
         <p className="font-semibold">Instale o app no seu celular</p>
         {ios ? (
-          <p className="mt-1 text-indigo-100">
+          <p className="mt-1 text-blue-100">
             No Safari, toque em <b>Compartilhar</b> (□↑) e depois em <b>Adicionar à Tela de Início</b>.
           </p>
         ) : (
-          <button onClick={instalar} className="mt-2 rounded-lg bg-white px-3 py-1.5 font-medium text-indigo-700">
+          <button onClick={instalar} className="mt-2 rounded-lg bg-white px-3 py-1.5 font-medium text-blue-700">
             Adicionar à tela inicial
           </button>
         )}
       </div>
-      <button onClick={dispensar} aria-label="Fechar" className="text-indigo-200 hover:text-white">✕</button>
+      <button onClick={dispensar} aria-label="Fechar" className="text-blue-200 hover:text-white">✕</button>
     </div>
   );
 }

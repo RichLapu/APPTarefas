@@ -45,7 +45,7 @@ export function LoginForm() {
       <button
         type="button"
         onClick={() => setModo(modo === "entrar" ? "cadastrar" : "entrar")}
-        className="w-full text-sm text-indigo-600 hover:underline"
+        className="w-full text-sm text-blue-600 hover:underline"
       >
         {modo === "entrar" ? "Não tem conta? Criar agora" : "Já tem conta? Entrar"}
       </button>

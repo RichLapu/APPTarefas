@@ -63,7 +63,7 @@ export function FormNovoPremio({ lar }: { lar: string }) {
             type="button"
             key={e}
             onClick={() => setEmoji(e)}
-            className={`size-9 rounded-lg text-xl ${emoji === e ? "bg-indigo-100 ring-2 ring-indigo-500" : "bg-slate-50"}`}
+            className={`size-9 rounded-lg text-xl ${emoji === e ? "bg-blue-100 ring-2 ring-blue-500" : "bg-slate-50"}`}
           >
             {e}
           </button>

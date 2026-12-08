@@ -1,3 +1,4 @@
+import type { AvatarDados } from "@/lib/avatar";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -5,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 export type Perfil = {
   id: string;
   display_name: string;
-  avatar: { photo_url?: string; emoji?: string; color?: string };
+  avatar: AvatarDados;
   pair_code: string;
   household_id: string | null;
   xp: number;

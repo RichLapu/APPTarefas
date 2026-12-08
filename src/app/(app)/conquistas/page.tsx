@@ -41,10 +41,10 @@ export default async function ConquistasPage() {
         <div className="flex items-center gap-4">
           <Avatar perfil={perfil} tamanho={56} />
           <div className="flex-1">
-            <p className="text-xs uppercase tracking-wide text-indigo-600">{tituloDoNivel(perfil.level)}</p>
+            <p className="text-xs uppercase tracking-wide text-blue-600">{tituloDoNivel(perfil.level)}</p>
             <h1 className="text-xl font-bold">Nível {perfil.level}</h1>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full rounded-full bg-indigo-500" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-blue-500" style={{ width: `${pct}%` }} />
             </div>
             <p className="mt-1 text-xs text-slate-500">{perfil.xp} XP · faltam {proximo - perfil.xp} para o nível {perfil.level + 1}</p>
           </div>

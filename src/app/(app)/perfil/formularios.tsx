@@ -13,10 +13,10 @@ export function CompartilharCodigo({ codigo }: { codigo: string }) {
   const [copiado, setCopiado] = useState(false);
 
   async function compartilhar() {
-    const texto = `Entre no meu lar no APPTarefas com o código ${codigo}`;
+    const texto = `Entre no meu lar no Nossas Tarefas com o código ${codigo}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: "APPTarefas", text: texto, url: location.origin });
+        await navigator.share({ title: "Nossas Tarefas", text: texto, url: location.origin });
         return;
       } catch {
         /* usuário cancelou: cai para copiar */

@@ -11,16 +11,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="flex flex-1 flex-col">
       <RegistrarSW />
       <AoVivo />
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-slate-100 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link href="/" className="font-bold">🏠 APPTarefas</Link>
-          <nav className="hidden gap-4 text-sm sm:flex">
-            <Link href="/" className="hover:text-indigo-600">Semana</Link>
-            <Link href="/tarefas/nova" className="hover:text-indigo-600">Nova tarefa</Link>
-            <Link href="/conquistas" className="hover:text-indigo-600">Conquistas</Link>
-            <Link href="/premios" className="hover:text-indigo-600">Prêmios</Link>
-            <Link href="/perfil" className="hover:text-indigo-600">Perfil</Link>
-          </nav>
+          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight"><span className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-base text-white shadow-md shadow-blue-600/30">✓</span>Nossas Tarefas</Link>
           <div className="flex items-center gap-3">
             <Suspense fallback={<span className="text-xl">🔔</span>}>
               <Sininho />
@@ -30,14 +23,21 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </div>
         </div>
+        <nav className="mx-auto hidden max-w-3xl gap-1 px-4 pb-2 text-sm font-medium md:flex">
+          <Link href="/" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Semana</Link>
+          <Link href="/tarefas/nova" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Nova tarefa</Link>
+          <Link href="/conquistas" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Conquistas</Link>
+          <Link href="/premios" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Prêmios</Link>
+          <Link href="/perfil" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Perfil</Link>
+        </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4 pb-24 sm:pb-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4 pb-24 md:pb-8">
         <InstalarApp />
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-xs sm:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-slate-100 bg-white/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] text-xs md:hidden">
         <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Semana</Link>
         <Link href="/tarefas/nova" className="flex flex-col items-center py-2"><span className="text-xl">➕</span>Nova</Link>
         <Link href="/conquistas" className="flex flex-col items-center py-2"><span className="text-xl">🏆</span>Conquistas</Link>

@@ -19,10 +19,10 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
   return (
     <main className="flex flex-1 items-center justify-center p-4">
-      <div className="w-full max-w-sm space-y-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <div className="w-full max-w-sm space-y-6 rounded-3xl bg-white p-7 shadow-[0_4px_24px_-6px_rgb(15_23_42/0.10)] ring-1 ring-slate-100">
         <div className="text-center">
-          <div className="text-4xl">🏠</div>
-          <h1 className="mt-2 text-2xl font-bold">APPTarefas</h1>
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-blue-600 text-2xl text-white shadow-lg shadow-blue-600/30">✓</div>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight">Nossas Tarefas</h1>
           <p className="text-sm text-slate-500">As tarefas da casa, divididas e com pontos.</p>
         </div>
 

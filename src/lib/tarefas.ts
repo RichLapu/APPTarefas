@@ -83,6 +83,11 @@ export function dataLonga(dia: string) {
   return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" }).format(paraUTC(dia));
 }
 
+export function dataPorExtenso(dia: string) {
+  const t = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(paraUTC(dia));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export function hora(h: string | null) {
   return h ? h.slice(0, 5) : null;
 }

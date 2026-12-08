@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import { getEu, formatarCodigo, type Perfil } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { AtivarNotificacoes } from "@/components/ativar-notificacoes";
 import { cancelarPedido, removerMembro, responderPedido, sairDoLar } from "./actions";
+import { Estatisticas } from "./estatisticas";
 import { CompartilharCodigo, FormEntrarNoLar, FormNome, FormNomeLar } from "./formularios";
 
 // Página por usuário: pode esperar os dados (mostra o loading.tsx).
@@ -51,7 +54,10 @@ export default async function PerfilPage() {
   return (
     <>
       <section className="card flex items-center gap-4">
-        <Avatar perfil={perfil} tamanho={64} />
+        <Link href="/perfil/avatar" className="group relative shrink-0" aria-label="Editar avatar">
+          <Avatar perfil={perfil} tamanho={72} />
+          <span className="absolute -bottom-1 -right-1 rounded-full bg-white px-1.5 text-xs shadow ring-1 ring-slate-200 group-hover:bg-blue-50">✏️</span>
+        </Link>
         <div className="flex-1 space-y-1">
           <FormNome atual={perfil.display_name} />
           <p className="text-sm text-slate-500">Nível {perfil.level} · {perfil.xp} XP</p>
@@ -141,6 +147,13 @@ export default async function PerfilPage() {
             <button className="text-sm text-red-600 hover:underline">Sair deste lar</button>
           </form>
         )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">📊 Suas estatísticas</h2>
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-slate-100" />}>
+          <Estatisticas />
+        </Suspense>
       </section>
 
       <section className="card space-y-3">

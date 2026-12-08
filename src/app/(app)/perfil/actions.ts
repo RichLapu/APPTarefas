@@ -68,3 +68,19 @@ export async function renomearLar(_: Estado, form: FormData): Promise<Estado> {
   revalidatePath("/perfil");
   return { ok: "Nome do lar atualizado." };
 }
+
+export async function salvarAvatar(avatar: {
+  emoji?: string;
+  color?: string;
+  accessory?: string;
+  frame?: string;
+  use_photo?: boolean;
+}): Promise<Estado> {
+  const limpo = Object.fromEntries(Object.entries(avatar).filter(([, v]) => v !== undefined && v !== ""));
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const { error } = await supabase.from("profiles").update({ avatar: limpo }).eq("id", data!.claims.sub);
+  if (error) return { erro: error.message.includes("libera") ? error.message : "Não foi possível salvar o avatar." };
+  revalidatePath("/", "layout");
+  return { ok: "Avatar salvo!" };
+}

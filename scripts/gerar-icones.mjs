@@ -13,7 +13,7 @@ const saidas = [
 for (const [nome, tamanho, margem] of saidas) {
   const interno = Math.round(tamanho * (1 - margem * 2));
   const img = await sharp(svg).resize(interno, interno).png().toBuffer();
-  await sharp({ create: { width: tamanho, height: tamanho, channels: 4, background: margem ? "#4f46e5" : { r: 0, g: 0, b: 0, alpha: 0 } } })
+  await sharp({ create: { width: tamanho, height: tamanho, channels: 4, background: margem ? "#2563eb" : { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: img, gravity: "center" }])
     .png()
     .toFile(`public/icons/${nome}`);

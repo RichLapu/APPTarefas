@@ -50,7 +50,7 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
                 key={m.id}
                 onClick={() => setResponsavel(m.id)}
                 className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm ring-1 ${
-                  responsavel === m.id ? "bg-indigo-600 text-white ring-indigo-600" : "bg-white ring-slate-200"
+                  responsavel === m.id ? "bg-blue-600 text-white ring-blue-600" : "bg-white ring-slate-200"
                 }`}
               >
                 <Avatar perfil={m} tamanho={28} />
@@ -80,7 +80,7 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
               type="button"
               key={c.id}
               onClick={() => setCat(c.id)}
-              className={`rounded-lg px-2 py-2 text-sm ring-1 ${cat === c.id ? "bg-indigo-50 ring-2 ring-indigo-500" : "bg-white ring-slate-200"}`}
+              className={`rounded-lg px-2 py-2 text-sm ring-1 ${cat === c.id ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white ring-slate-200"}`}
             >
               <span className="block text-xl">{c.emoji}</span>
               {c.nome}
@@ -97,7 +97,7 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
               type="button"
               key={d.pontos}
               onClick={() => setPontos(d.pontos)}
-              className={`rounded-lg px-2 py-2 text-sm ring-1 ${pontos === d.pontos ? "bg-indigo-50 ring-2 ring-indigo-500" : "bg-white ring-slate-200"}`}
+              className={`rounded-lg px-2 py-2 text-sm ring-1 ${pontos === d.pontos ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white ring-slate-200"}`}
             >
               <span className="block font-semibold">{d.nome}</span>
               <span className="block text-xs text-slate-500">{d.detalhe} · {d.pontos} XP</span>

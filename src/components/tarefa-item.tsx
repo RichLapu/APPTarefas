@@ -27,7 +27,7 @@ export function TarefaItem({ tarefa, responsavel, podeConcluir, atrasada }: Prop
   }
 
   return (
-    <li className={`flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200 ${feita ? "opacity-60" : ""}`}>
+    <li className={`flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_2px_12px_-4px_rgb(15_23_42/0.08)] ring-1 ring-slate-100 transition ${feita ? "opacity-60" : "hover:ring-blue-200"}`}>
       <button
         type="button"
         onClick={alternar}

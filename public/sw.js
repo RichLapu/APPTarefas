@@ -1,4 +1,4 @@
-// Service worker do APPTarefas: recebe as notificações push e abre o app no lugar certo.
+// Service worker do Nossas Tarefas: recebe as notificações push e abre o app no lugar certo.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
@@ -7,10 +7,10 @@ self.addEventListener("push", (event) => {
   try {
     dados = event.data ? event.data.json() : {};
   } catch {
-    dados = { title: "APPTarefas", body: event.data ? event.data.text() : "" };
+    dados = { title: "Nossas Tarefas", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
-    self.registration.showNotification(dados.title || "APPTarefas", {
+    self.registration.showNotification(dados.title || "Nossas Tarefas", {
       body: dados.body || "",
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",

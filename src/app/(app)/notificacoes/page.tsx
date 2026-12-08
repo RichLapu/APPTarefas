@@ -66,7 +66,7 @@ export default async function NotificacoesPage() {
         <h1 className="text-lg font-bold">Notificações</h1>
         {naoLidas > 0 && (
           <form action={marcarTodasComoLidas}>
-            <button className="text-sm text-indigo-600 hover:underline">Marcar todas como lidas</button>
+            <button className="text-sm text-blue-600 hover:underline">Marcar todas como lidas</button>
           </form>
         )}
       </div>
@@ -75,7 +75,7 @@ export default async function NotificacoesPage() {
         <section className="card text-center text-sm text-slate-500">
           <div className="text-3xl">🔕</div>
           <p className="mt-2">Nenhuma notificação ainda.</p>
-          <Link href="/perfil" className="mt-2 inline-block text-indigo-600">Ativar notificações no celular</Link>
+          <Link href="/perfil" className="mt-2 inline-block text-blue-600">Ativar notificações no celular</Link>
         </section>
       ) : (
         <ul className="space-y-2">
@@ -83,7 +83,7 @@ export default async function NotificacoesPage() {
             <li key={n.id}>
               <Link
                 href={destino(n)}
-                className={`flex gap-3 rounded-xl p-3 ring-1 ${n.read_at ? "bg-white ring-slate-200" : "bg-indigo-50 ring-indigo-200"}`}
+                className={`flex gap-3 rounded-xl p-3 ring-1 ${n.read_at ? "bg-white ring-slate-200" : "bg-blue-50 ring-blue-200"}`}
               >
                 <span className="text-xl">{ICONES[n.type] ?? "🔔"}</span>
                 <span className="min-w-0 flex-1">

@@ -12,6 +12,7 @@ import {
   hoje as obterHoje,
   inicioDaSemana,
   nomeDoDia,
+  dataPorExtenso,
   somarDias,
   type Tarefa,
 } from "@/lib/tarefas";
@@ -81,31 +82,59 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
   return (
     <>
-
-      <section className="card flex items-center gap-4">
-        <div className="flex-1">
-          <h1 className="text-lg font-bold">Olá, {perfil.display_name}! 👋</h1>
-          <div className="mt-1 text-xs text-slate-500">
-            Nível {perfil.level} · {tituloDoNivel(perfil.level)} · faltam {proximo - perfil.xp} XP
-          </div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full rounded-full bg-indigo-500" style={{ width: `${progresso}%` }} />
-          </div>
-          <div className="mt-2 flex gap-3 text-sm">
-            <Link href="/conquistas" className="font-semibold text-orange-600">🔥 {sequenciaAtual(perfil, hoje)} {sequenciaAtual(perfil, hoje) === 1 ? "dia" : "dias"}</Link>
-            <Link href="/premios" className="font-semibold text-amber-600"><Moeda /> {perfil.coins}</Link>
+      <section className="card space-y-4">
+        <div className="flex items-center gap-4">
+          <Link href="/perfil/avatar" aria-label="Editar avatar"><Avatar perfil={perfil} tamanho={52} /></Link>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Olá, {perfil.display_name.split(" ")[0]}!</h1>
+            <p className="text-sm text-slate-500">{dataPorExtenso(hoje)}</p>
           </div>
         </div>
-        <div className="text-center">
-          <div className="text-2xl font-bold text-emerald-600">
-            {feitas.length}/{lista.length}
+        <Link href="/conquistas" className="block rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:bg-slate-50">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <span className="flex size-7 items-center justify-center rounded-lg bg-amber-100 text-sm">⭐</span>
+              <span className="text-sm font-bold uppercase tracking-wide">Nível {perfil.level}</span>
+              <span className="hidden text-xs text-slate-500 sm:inline">· {tituloDoNivel(perfil.level)}</span>
+            </span>
+            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-600">
+              {perfil.xp - inicioNivel} / {proximo - inicioNivel} XP
+            </span>
           </div>
-          <div className="text-xs text-slate-500">na semana</div>
-        </div>
+          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200">
+            <div className="barra-xp" style={{ width: `${Math.max(progresso, 3)}%` }} />
+          </div>
+        </Link>
       </section>
 
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
+          <span className="icone-tile bg-blue-50 text-blue-600">🎯</span>
+          <span>
+            <span className="block text-xs text-slate-500">Semana</span>
+            <span className="block text-lg font-bold sm:text-xl">{lista.length ? Math.round((feitas.length / lista.length) * 100) : 0}%</span>
+          </span>
+        </div>
+        <Link href="/conquistas" className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
+          <span className="icone-tile bg-orange-50 text-orange-600">🔥</span>
+          <span>
+            <span className="block text-xs text-slate-500">Sequência</span>
+            <span className="block text-lg font-bold sm:text-xl">
+              {sequenciaAtual(perfil, hoje)} {sequenciaAtual(perfil, hoje) === 1 ? "dia" : "dias"}
+            </span>
+          </span>
+        </Link>
+        <Link href="/premios" className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
+          <span className="icone-tile bg-amber-50"><Moeda className="text-2xl" /></span>
+          <span>
+            <span className="block text-xs text-slate-500">Moedas</span>
+            <span className="block text-lg font-bold sm:text-xl">{perfil.coins}</span>
+          </span>
+        </Link>
+      </div>
+
       {!perfil.household_id && (
-        <section className="card border-l-4 border-indigo-500">
+        <section className="card border-l-4 border-blue-500">
           <h2 className="font-semibold">Monte o seu lar</h2>
           <p className="mt-1 text-sm text-slate-600">
             Por enquanto você só cria tarefas para você. Conecte-se com quem mora com você para dividir.
@@ -119,7 +148,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         <div className="text-center">
           <div className="font-semibold">{dataLonga(semana)} – {dataLonga(fim)}</div>
           {semana !== inicioDaSemana(hoje) && (
-            <Link href={link({ semana: inicioDaSemana(hoje) })} className="text-xs text-indigo-600">voltar para hoje</Link>
+            <Link href={link({ semana: inicioDaSemana(hoje) })} className="text-xs text-blue-600">voltar para hoje</Link>
           )}
         </div>
         <Link href={link({ semana: somarDias(semana, 7) })} className="btn-secundario px-3 py-1.5" aria-label="Próxima semana">›</Link>
@@ -127,13 +156,13 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
       {membros.length > 1 && (
         <div className="flex gap-2 text-sm">
-          <Link href={link({ quem: undefined })} className={`rounded-full px-3 py-1 ${!soMinhas ? "bg-indigo-600 text-white" : "bg-white ring-1 ring-slate-200"}`}>Todas</Link>
-          <Link href={link({ quem: "eu" })} className={`rounded-full px-3 py-1 ${soMinhas ? "bg-indigo-600 text-white" : "bg-white ring-1 ring-slate-200"}`}>Minhas</Link>
+          <Link href={link({ quem: undefined })} className={`chip ${!soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Todas</Link>
+          <Link href={link({ quem: "eu" })} className={`chip ${soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Minhas</Link>
         </div>
       )}
 
       {(atrasadas?.length ?? 0) > 0 && (
-        <section className="space-y-2">
+        <section className="card space-y-3 !p-4 ring-red-100 sm:!p-5">
           <h2 className="text-sm font-semibold text-red-600">⚠️ Atrasadas ({atrasadas!.length})</h2>
           <ul className="space-y-2">
             {atrasadas!.map((t) => (
@@ -148,13 +177,16 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         const ehHoje = dia === hoje;
         const passado = dia < hoje;
         return (
-          <section key={dia} className="space-y-2">
-            <div className="flex items-baseline justify-between">
-              <h2 className={`text-sm font-semibold ${ehHoje ? "text-indigo-600" : passado ? "text-slate-400" : ""}`}>
+          <section
+            key={dia}
+            className={`card space-y-3 !p-4 sm:!p-5 ${ehHoje ? "ring-2 ring-blue-200" : ""} ${passado ? "!bg-slate-50 !shadow-none" : ""}`}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className={`text-sm font-semibold ${ehHoje ? "text-blue-600" : passado ? "text-slate-400" : ""}`}>
                 {ehHoje ? "Hoje" : nomeDoDia(dia)} <span className="font-normal text-slate-400">· {dataCurta(dia)}</span>
               </h2>
               {!passado && (
-                <Link href={`/tarefas/nova?data=${dia}`} className="text-xs text-indigo-600 hover:underline">+ adicionar</Link>
+                <Link href={`/tarefas/nova?data=${dia}`} className="chip !py-0.5 !text-xs text-blue-600 ring-1 ring-blue-100 hover:bg-blue-50">+ adicionar</Link>
               )}
             </div>
             {doDia.length > 0 ? (
@@ -164,7 +196,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-400">{ehHoje ? "Nada para hoje 🎉" : "—"}</p>
+              <p className="text-xs text-slate-400">{ehHoje ? "Nada para hoje 🎉" : "Sem tarefas"}</p>
             )}
           </section>
         );
@@ -186,7 +218,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
       <Link
         href={`/tarefas/nova${hoje >= semana && hoje <= fim ? "" : `?data=${semana}`}`}
-        className="fixed bottom-20 right-4 z-10 flex size-14 items-center justify-center rounded-full bg-indigo-600 text-3xl text-white shadow-lg hover:bg-indigo-700 sm:bottom-8 sm:right-8"
+        className="fixed bottom-20 right-4 z-10 flex size-14 items-center justify-center rounded-full bg-blue-600 text-3xl text-white shadow-lg hover:bg-blue-700 md:bottom-8 md:right-8"
         aria-label="Nova tarefa"
       >
         +
