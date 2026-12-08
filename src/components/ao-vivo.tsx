@@ -4,19 +4,21 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-// Recarrega a tela quando alguém do lar cria, edita ou conclui uma tarefa.
+// Recarrega a tela quando alguém do lar mexe nas tarefas ou chega uma notificação.
 export function AoVivo() {
   const router = useRouter();
 
   useEffect(() => {
     const supabase = createClient();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const atualizar = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => router.refresh(), 400);
+    };
     const canal = supabase
-      .channel("tarefas")
-      .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => router.refresh(), 400);
-      })
+      .channel("ao-vivo")
+      .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, atualizar)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, atualizar)
       .subscribe();
 
     return () => {

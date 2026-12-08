@@ -3,10 +3,14 @@ import { Suspense } from "react";
 import { getEu } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { InstalarApp } from "@/components/instalar-app";
+import { RegistrarSW } from "@/components/registrar-sw";
+import { AoVivo } from "@/components/ao-vivo";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex flex-1 flex-col">
+      <RegistrarSW />
+      <AoVivo />
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <Link href="/" className="font-bold">🏠 APPTarefas</Link>
@@ -15,9 +19,14 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             <Link href="/tarefas/nova" className="hover:text-indigo-600">Nova tarefa</Link>
             <Link href="/perfil" className="hover:text-indigo-600">Perfil</Link>
           </nav>
-          <Suspense fallback={<span className="size-9 animate-pulse rounded-full bg-slate-200" />}>
-            <UsuarioNoTopo />
-          </Suspense>
+          <div className="flex items-center gap-3">
+            <Suspense fallback={<span className="text-xl">🔔</span>}>
+              <Sininho />
+            </Suspense>
+            <Suspense fallback={<span className="size-9 animate-pulse rounded-full bg-slate-200" />}>
+              <UsuarioNoTopo />
+            </Suspense>
+          </div>
         </div>
       </header>
 
@@ -44,6 +53,25 @@ async function UsuarioNoTopo() {
         <span className="block text-xs text-slate-500">Nível {perfil.level}</span>
       </span>
       <Avatar perfil={perfil} tamanho={36} />
+    </Link>
+  );
+}
+
+async function Sininho() {
+  const { supabase, perfil } = await getEu();
+  const { count } = await supabase
+    .from("notifications")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", perfil.id)
+    .is("read_at", null);
+  return (
+    <Link href="/notificacoes" className="relative text-xl" aria-label={`Notificações${count ? ` (${count} ${count === 1 ? "nova" : "novas"})` : ""}`}>
+      🔔
+      {!!count && (
+        <span className="absolute -right-2 -top-1 min-w-5 rounded-full bg-red-500 px-1 text-center text-[11px] font-bold leading-5 text-white">
+          {count > 9 ? "9+" : count}
+        </span>
+      )}
     </Link>
   );
 }

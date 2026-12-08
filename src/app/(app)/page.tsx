@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getEu, getMembros, xpDoNivel } from "@/lib/dados";
-import { AoVivo } from "@/components/ao-vivo";
 import { Avatar } from "@/components/avatar";
 import { TarefaItem } from "@/components/tarefa-item";
 import {
@@ -80,7 +79,6 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
   return (
     <>
-      <AoVivo />
 
       <section className="card flex items-center gap-4">
         <div className="flex-1">

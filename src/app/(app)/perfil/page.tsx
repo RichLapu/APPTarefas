@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEu, formatarCodigo, type Perfil } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
+import { AtivarNotificacoes } from "@/components/ativar-notificacoes";
 import { cancelarPedido, removerMembro, responderPedido, sairDoLar } from "./actions";
 import { CompartilharCodigo, FormEntrarNoLar, FormNome, FormNomeLar } from "./formularios";
 
@@ -14,7 +15,7 @@ type Pedido = { id: string; requester_id: string; target_id: string; created_at:
 export default async function PerfilPage() {
   const { supabase, perfil } = await getEu();
 
-  const [{ data: pedidos }, { data: lar }, { data: membros }] = await Promise.all([
+  const [{ data: pedidos }, { data: lar }, { data: membros }, { data: chavePublica }] = await Promise.all([
     supabase
       .from("partner_requests")
       .select("id, requester_id, target_id, created_at")
@@ -32,6 +33,7 @@ export default async function PerfilPage() {
           .order("created_at")
           .returns<(Pick<Perfil, "id" | "display_name" | "avatar" | "level" | "xp">)[]>()
       : Promise.resolve({ data: [] }),
+    supabase.rpc("get_vapid_public_key"),
   ]);
 
   const idsOutros = [...new Set((pedidos ?? []).flatMap((p) => [p.requester_id, p.target_id]))].filter(
@@ -139,6 +141,11 @@ export default async function PerfilPage() {
             <button className="text-sm text-red-600 hover:underline">Sair deste lar</button>
           </form>
         )}
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">Notificações no celular</h2>
+        <AtivarNotificacoes chavePublica={(chavePublica as string | null) ?? null} />
       </section>
 
       <form action="/auth/signout" method="post">
