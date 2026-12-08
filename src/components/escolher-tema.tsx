@@ -9,25 +9,35 @@ const OPCOES: { id: Tema; nome: string; icone: string }[] = [
   { id: "escuro", nome: "Escuro", icone: "🌙" },
 ];
 
-const ouvintes = new Set<() => void>();
+// Avisa quem mostra o tema quando a escolha muda ou o <html> troca de tema
+// (por exemplo, no modo automático quando o sistema escurece).
 function assinar(cb: () => void) {
-  ouvintes.add(cb);
-  return () => ouvintes.delete(cb);
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+  window.addEventListener("storage", cb);
+  return () => {
+    obs.disconnect();
+    window.removeEventListener("storage", cb);
+  };
 }
-function lerTema(): Tema {
+function lerEscolha(): Tema {
   const t = localStorage.getItem(CHAVE_TEMA);
   return t === "claro" || t === "escuro" ? t : "auto";
 }
+function lerAtual(): "claro" | "escuro" | null {
+  const t = document.documentElement.dataset.tema;
+  return t === "escuro" || t === "claro" ? t : null;
+}
 
+function escolher(t: Tema) {
+  if (t === "auto") localStorage.removeItem(CHAVE_TEMA);
+  else localStorage.setItem(CHAVE_TEMA, t);
+  (window as unknown as { __aplicarTema?: () => void }).__aplicarTema?.();
+}
+
+// Seletor completo (perfil): automático, claro ou escuro.
 export function EscolherTema() {
-  const tema = useSyncExternalStore(assinar, lerTema, () => "auto" as Tema);
-
-  function escolher(t: Tema) {
-    if (t === "auto") localStorage.removeItem(CHAVE_TEMA);
-    else localStorage.setItem(CHAVE_TEMA, t);
-    (window as unknown as { __aplicarTema?: () => void }).__aplicarTema?.();
-    ouvintes.forEach((cb) => cb());
-  }
+  const tema = useSyncExternalStore(assinar, lerEscolha, () => "auto" as Tema);
 
   return (
     <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Tema">
@@ -47,5 +57,24 @@ export function EscolherTema() {
         </button>
       ))}
     </div>
+  );
+}
+
+// Botão rápido da barra de cima: alterna entre claro (☀️) e escuro (🌙).
+export function BotaoTema() {
+  const atual = useSyncExternalStore(assinar, lerAtual, () => null);
+  const escuro = atual === "escuro";
+
+  return (
+    <button
+      type="button"
+      onClick={() => escolher(escuro ? "claro" : "escuro")}
+      className="flex size-9 items-center justify-center rounded-full text-xl transition hover:bg-slate-100"
+      aria-label={escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
+      title={escuro ? "Tema claro" : "Tema escuro"}
+    >
+      {/* antes de hidratar não sabemos o tema: evita mostrar o ícone errado */}
+      <span className={atual ? "" : "invisible"}>{escuro ? "☀️" : "🌙"}</span>
+    </button>
   );
 }

@@ -5,6 +5,7 @@ import { Avatar } from "@/components/avatar";
 import { InstalarApp } from "@/components/instalar-app";
 import { RegistrarSW } from "@/components/registrar-sw";
 import { AoVivo } from "@/components/ao-vivo";
+import { BotaoTema } from "@/components/escolher-tema";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -15,6 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <Link href="/" className="flex items-center gap-2 font-bold tracking-tight"><span className="flex size-8 items-center justify-center rounded-xl bg-blue-600 text-base text-white shadow-md shadow-blue-600/30">✓</span>Nossas Tarefas</Link>
           <div className="flex items-center gap-3">
+            <BotaoTema />
             <Suspense fallback={<span className="text-xl">🔔</span>}>
               <Sininho />
             </Suspense>
@@ -27,6 +29,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <Link href="/" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Semana</Link>
           <Link href="/tarefas/nova" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Nova tarefa</Link>
           <Link href="/tarefas/recorrentes" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Recorrentes</Link>
+          <Link href="/compras" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Compras</Link>
           <Link href="/conquistas" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Conquistas</Link>
           <Link href="/premios" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Prêmios</Link>
           <Link href="/perfil" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Perfil</Link>
@@ -38,9 +41,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-slate-100 bg-white/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] text-xs md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-6 border-t border-slate-100 bg-white/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] text-xs md:hidden">
         <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Semana</Link>
         <Link href="/tarefas/nova" className="flex flex-col items-center py-2"><span className="text-xl">➕</span>Nova</Link>
+        <Link href="/compras" className="flex flex-col items-center py-2"><span className="text-xl">🛒</span>Compras</Link>
         <Link href="/conquistas" className="flex flex-col items-center py-2"><span className="text-xl">🏆</span>Conquistas</Link>
         <Link href="/premios" className="flex flex-col items-center py-2"><span className="text-xl">🎁</span>Prêmios</Link>
         <Link href="/perfil" className="flex flex-col items-center py-2"><span className="text-xl">👤</span>Perfil</Link>

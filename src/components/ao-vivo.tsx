@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-// Recarrega a tela quando alguém do lar mexe nas tarefas ou chega uma notificação.
+// Recarrega a tela quando alguém do lar mexe nas tarefas ou nas compras, ou chega uma notificação.
 export function AoVivo() {
   const router = useRouter();
 
@@ -18,6 +18,7 @@ export function AoVivo() {
     const canal = supabase
       .channel("ao-vivo")
       .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, atualizar)
+      .on("postgres_changes", { event: "*", schema: "public", table: "shopping_items" }, atualizar)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, atualizar)
       .subscribe();
 
