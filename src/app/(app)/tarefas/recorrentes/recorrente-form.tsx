@@ -147,11 +147,11 @@ export function RecorrenteForm({ acao, membros, euId, hoje, regra }: Props) {
       </fieldset>
 
       <div className="grid grid-cols-2 gap-3">
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-sm font-medium">Começa em</span>
           <input name="inicio" type="date" required defaultValue={regra?.start_date ?? hoje} className="input" />
         </label>
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-sm font-medium">Termina em <span className="text-slate-400">(opcional)</span></span>
           <input name="fim" type="date" defaultValue={regra?.end_date ?? ""} className="input" />
         </label>

@@ -62,11 +62,11 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
       )}
 
       <div className="grid grid-cols-2 gap-3">
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-sm font-medium">Dia</span>
           <input name="data" type="date" required defaultValue={tarefa?.due_date ?? dataInicial} className="input" />
         </label>
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-sm font-medium">Horário <span className="text-slate-400">(opcional)</span></span>
           <input name="hora" type="time" defaultValue={tarefa?.due_time?.slice(0, 5) ?? ""} className="input" />
         </label>
