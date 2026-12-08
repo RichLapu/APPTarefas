@@ -27,6 +27,7 @@ App web (PWA) para um casal ou uma família dividir as tarefas domésticas da se
 6. **LGPD e publicação** — página de privacidade, exportar/excluir conta, deploy na Vercel.
 7. **Tarefas recorrentes** — regras semanais (dias da semana, a cada 1–4 semanas, início/fim opcionais) com rodízio entre os membros. O banco gera as tarefas das próximas 2 semanas ao criar/editar a regra e todo dia pelo `pg_cron`; editar refaz só as pendentes futuras, pausar/excluir remove as pendentes futuras e mantém o histórico.
 8. **Resumo semanal** — domingo às 20h cada pessoa recebe o placar do lar e quantas tarefas concluiu/deixou pendentes.
+9. **Pedido de troca** — quem vai fazer uma tarefa pendente pede a outra pessoa do lar ("pode fazer essa por mim?", com recado opcional); ao aceitar, a tarefa e os pontos passam para ela. Pedidos pendentes caem sozinhos se a tarefa for concluída ou mudar de responsável.
 
 ## Sugestões de melhoria (para decidir depois)
 
@@ -34,7 +35,7 @@ App web (PWA) para um casal ou uma família dividir as tarefas domésticas da se
 - **Perfil infantil**: tarefas mais simples e prêmios aprovados pelos pais.
 - ~~**Recompensas personalizadas**~~ — feito na fase 4 (Prêmios do lar).
 - ~~**Placar semanal** com resumo no domingo por notificação~~ — feito na fase 8 (domingo, 20h).
-- **Pedido de troca**: "pode fazer essa por mim?" com aceitar/recusar.
+- ~~**Pedido de troca**~~ — feito na fase 9.
 - **Foto de comprovação** opcional ao concluir (Supabase Storage).
 - **Modo escuro** e tema por usuário.
 - **Lista de compras** compartilhada (reaproveita quase todo o modelo de tarefas).

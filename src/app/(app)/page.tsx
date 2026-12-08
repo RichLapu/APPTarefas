@@ -54,9 +54,16 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     consultaAtrasadas = consultaAtrasadas.eq("assigned_to", perfil.id);
   }
 
-  const [{ data: tarefas }, { data: atrasadas }] = await Promise.all([
+  const [{ data: tarefas }, { data: atrasadas }, { data: trocas }] = await Promise.all([
     consultaSemana.returns<Tarefa[]>(),
     consultaAtrasadas.returns<Tarefa[]>(),
+    supabase
+      .from("task_swap_requests")
+      .select("id, requester_id, task:tasks(id, title, due_date)")
+      .eq("target_id", perfil.id)
+      .eq("status", "pending")
+      .order("created_at")
+      .returns<{ id: string; requester_id: string; task: { id: string; title: string; due_date: string } | null }[]>(),
   ]);
 
   const membro = (id: string) => membros.find((m) => m.id === id);
@@ -163,6 +170,26 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         )}
         <Link href="/tarefas/recorrentes" className="chip ml-auto bg-white text-slate-600 ring-1 ring-slate-200 hover:text-blue-600">🔁 Recorrentes</Link>
       </div>
+
+      {(trocas?.length ?? 0) > 0 && (
+        <section className="card space-y-2 !p-4 ring-2 ring-amber-200 sm:!p-5">
+          <h2 className="text-sm font-semibold text-amber-700">🤝 Pedidos de troca para você</h2>
+          <ul className="space-y-1">
+            {trocas!.filter((t) => t.task).map((t) => (
+              <li key={t.id}>
+                <Link href={`/tarefas/${t.task!.id}`} className="flex items-center gap-2 rounded-xl p-2 text-sm hover:bg-amber-50">
+                  {membro(t.requester_id) && <Avatar perfil={membro(t.requester_id)!} tamanho={24} />}
+                  <span className="flex-1">
+                    <strong>{membro(t.requester_id)?.display_name.split(" ")[0] ?? "Alguém"}</strong> pediu: {t.task!.title}
+                    <span className="text-slate-400"> · {dataCurta(t.task!.due_date)}</span>
+                  </span>
+                  <span className="text-amber-700">Responder ›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {(atrasadas?.length ?? 0) > 0 && (
         <section className="card space-y-3 !p-4 ring-red-100 sm:!p-5">

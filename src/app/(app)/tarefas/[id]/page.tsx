@@ -5,7 +5,8 @@ import { getEu, getMembros } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { TarefaItem } from "@/components/tarefa-item";
 import { CAMPOS_TAREFA, categoria, dataLonga, hora, nomeDoDia, type Tarefa } from "@/lib/tarefas";
-import { editarTarefa, excluirTarefa } from "../actions";
+import { cancelarTroca, editarTarefa, excluirTarefa, responderTroca } from "../actions";
+import { PedirTroca } from "../pedir-troca";
 import { TarefaForm } from "../tarefa-form";
 
 // Página por usuário: pode esperar os dados (mostra o loading.tsx).
@@ -21,6 +22,12 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
   const membros = await getMembros();
   const { data: tarefa } = await supabase.from("tasks").select(CAMPOS_TAREFA).eq("id", id).maybeSingle<Tarefa>();
   if (!tarefa) notFound();
+  const { data: troca } = await supabase
+    .from("task_swap_requests")
+    .select("id, requester_id, target_id, message")
+    .eq("task_id", id)
+    .eq("status", "pending")
+    .maybeSingle<{ id: string; requester_id: string; target_id: string; message: string | null }>();
 
   const membro = (uid: string | null) => membros.find((m) => m.id === uid);
   const souAutor = tarefa.created_by === perfil.id;
@@ -62,6 +69,41 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
           </p>
         )}
       </section>
+
+      {troca && troca.target_id === perfil.id && (
+        <section className="card space-y-3 ring-2 ring-amber-200">
+          <p className="text-sm">
+            🤝 <strong>{membro(troca.requester_id)?.display_name ?? "Alguém"}</strong> pediu para você fazer esta tarefa.
+          </p>
+          {troca.message && <p className="rounded-xl bg-slate-50 p-3 text-sm italic text-slate-600">“{troca.message}”</p>}
+          <div className="flex gap-2">
+            <form action={responderTroca} className="flex-1">
+              <input type="hidden" name="id" value={troca.id} />
+              <input type="hidden" name="aceitar" value="0" />
+              <button className="btn-secundario w-full">Agora não</button>
+            </form>
+            <form action={responderTroca} className="flex-1">
+              <input type="hidden" name="id" value={troca.id} />
+              <input type="hidden" name="aceitar" value="1" />
+              <button className="btn-primario w-full">Eu faço! (+{tarefa.points} XP)</button>
+            </form>
+          </div>
+        </section>
+      )}
+
+      {troca && troca.requester_id === perfil.id && (
+        <section className="card flex items-center justify-between gap-3 text-sm">
+          <span>⏳ Esperando {membro(troca.target_id)?.display_name ?? "a pessoa"} responder o pedido de troca.</span>
+          <form action={cancelarTroca}>
+            <input type="hidden" name="id" value={troca.id} />
+            <button className="text-red-600 hover:underline">Cancelar</button>
+          </form>
+        </section>
+      )}
+
+      {!troca && tarefa.status === "pending" && tarefa.assigned_to === perfil.id && membros.length > 1 && (
+        <PedirTroca tarefaId={tarefa.id} outros={membros.filter((m) => m.id !== perfil.id)} />
+      )}
 
       {souAutor && tarefa.status !== "done" && (
         <section className="card space-y-4">
