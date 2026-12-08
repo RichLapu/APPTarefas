@@ -1,7 +1,9 @@
+import { Moeda } from "@/components/moeda";
 import Link from "next/link";
 import { getEu, getMembros, xpDoNivel } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { TarefaItem } from "@/components/tarefa-item";
+import { sequenciaAtual, tituloDoNivel } from "@/lib/gamificacao";
 import {
   CAMPOS_TAREFA,
   dataCurta,
@@ -84,10 +86,14 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         <div className="flex-1">
           <h1 className="text-lg font-bold">Olá, {perfil.display_name}! 👋</h1>
           <div className="mt-1 text-xs text-slate-500">
-            Nível {perfil.level} · {perfil.xp} XP · faltam {proximo - perfil.xp} para o nível {perfil.level + 1}
+            Nível {perfil.level} · {tituloDoNivel(perfil.level)} · faltam {proximo - perfil.xp} XP
           </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
             <div className="h-full rounded-full bg-indigo-500" style={{ width: `${progresso}%` }} />
+          </div>
+          <div className="mt-2 flex gap-3 text-sm">
+            <Link href="/conquistas" className="font-semibold text-orange-600">🔥 {sequenciaAtual(perfil, hoje)} {sequenciaAtual(perfil, hoje) === 1 ? "dia" : "dias"}</Link>
+            <Link href="/premios" className="font-semibold text-amber-600"><Moeda /> {perfil.coins}</Link>
           </div>
         </div>
         <div className="text-center">

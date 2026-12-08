@@ -26,6 +26,9 @@ const ICONES: Record<string, string> = {
   level_up: "⭐",
   daily_reminder: "☀️",
   test: "🔔",
+  achievement: "🏅",
+  reward_redeemed: "🎁",
+  reward_delivered: "🎉",
 };
 
 function destino(n: Notificacao) {

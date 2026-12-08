@@ -17,6 +17,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <nav className="hidden gap-4 text-sm sm:flex">
             <Link href="/" className="hover:text-indigo-600">Semana</Link>
             <Link href="/tarefas/nova" className="hover:text-indigo-600">Nova tarefa</Link>
+            <Link href="/conquistas" className="hover:text-indigo-600">Conquistas</Link>
+            <Link href="/premios" className="hover:text-indigo-600">Prêmios</Link>
             <Link href="/perfil" className="hover:text-indigo-600">Perfil</Link>
           </nav>
           <div className="flex items-center gap-3">
@@ -35,9 +37,11 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-3 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-xs sm:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-xs sm:hidden">
         <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Semana</Link>
         <Link href="/tarefas/nova" className="flex flex-col items-center py-2"><span className="text-xl">➕</span>Nova</Link>
+        <Link href="/conquistas" className="flex flex-col items-center py-2"><span className="text-xl">🏆</span>Conquistas</Link>
+        <Link href="/premios" className="flex flex-col items-center py-2"><span className="text-xl">🎁</span>Prêmios</Link>
         <Link href="/perfil" className="flex flex-col items-center py-2"><span className="text-xl">👤</span>Perfil</Link>
       </nav>
     </div>

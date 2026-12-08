@@ -10,6 +10,10 @@ export type Perfil = {
   household_id: string | null;
   xp: number;
   level: number;
+  coins: number;
+  current_streak: number;
+  longest_streak: number;
+  last_active_date: string | null;
 };
 
 // Usuário logado + perfil. Redireciona para /login se não houver sessão.
@@ -21,7 +25,7 @@ export const getEu = cache(async () => {
 
   const { data: perfil } = await supabase
     .from("profiles")
-    .select("id, display_name, avatar, pair_code, household_id, xp, level")
+    .select("id, display_name, avatar, pair_code, household_id, xp, level, coins, current_streak, longest_streak, last_active_date")
     .eq("id", uid)
     .single<Perfil>();
 
