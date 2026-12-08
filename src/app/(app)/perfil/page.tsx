@@ -6,7 +6,7 @@ import { Avatar } from "@/components/avatar";
 import { AtivarNotificacoes } from "@/components/ativar-notificacoes";
 import { cancelarPedido, removerMembro, responderPedido, sairDoLar } from "./actions";
 import { Estatisticas } from "./estatisticas";
-import { CompartilharCodigo, FormEntrarNoLar, FormNome, FormNomeLar } from "./formularios";
+import { CompartilharCodigo, ExcluirConta, FormEntrarNoLar, FormNome, FormNomeLar } from "./formularios";
 
 // Página por usuário: pode esperar os dados (mostra o loading.tsx).
 export const instant = false;
@@ -159,6 +159,18 @@ export default async function PerfilPage() {
       <section className="card space-y-3">
         <h2 className="font-semibold">Notificações no celular</h2>
         <AtivarNotificacoes chavePublica={(chavePublica as string | null) ?? null} />
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">🔒 Privacidade e dados</h2>
+        <p className="text-sm text-slate-600">
+          Seus dados são usados só para o app funcionar. Veja a{" "}
+          <Link href="/privacidade" className="text-blue-600 hover:underline">Política de Privacidade</Link>.
+        </p>
+        <a href="/conta/exportar" download className="btn-secundario inline-flex">⬇️ Baixar meus dados (JSON)</a>
+        <div className="border-t border-slate-100 pt-3">
+          <ExcluirConta />
+        </div>
       </section>
 
       <form action="/auth/signout" method="post">

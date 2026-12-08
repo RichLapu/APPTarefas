@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export type Estado = { erro?: string; ok?: string };
@@ -39,6 +40,17 @@ export async function sairDoLar() {
   const supabase = await createClient();
   await supabase.rpc("leave_household");
   revalidatePath("/", "layout");
+}
+
+export async function excluirConta(_: Estado, form: FormData): Promise<Estado> {
+  if (String(form.get("confirmacao") ?? "").trim().toUpperCase() !== "EXCLUIR") {
+    return { erro: "Digite EXCLUIR para confirmar." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) return { erro: "Não foi possível excluir a conta. Tente de novo." };
+  await supabase.auth.signOut();
+  redirect("/login");
 }
 
 export async function removerMembro(form: FormData) {
