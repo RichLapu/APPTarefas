@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Rodape } from "@/components/rodape";
 
 export const metadata: Metadata = { title: "Política de Privacidade" };
 
@@ -134,6 +135,7 @@ export default function Privacidade() {
           </p>
         </Secao>
       </article>
+      <Rodape />
     </main>
   );
 }

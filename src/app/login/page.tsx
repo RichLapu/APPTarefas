@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { Rodape } from "@/components/rodape";
 import { createClient } from "@/lib/supabase/server";
 import { LoginForm } from "./login-form";
 import { entrarComProvedor } from "./actions";
@@ -18,8 +19,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { erro } = await searchParams;
 
   return (
-    <main className="flex flex-1 items-center justify-center p-4">
-      <div className="w-full max-w-sm space-y-6 rounded-3xl bg-white p-7 shadow-[0_4px_24px_-6px_rgb(15_23_42/0.10)] ring-1 ring-slate-100">
+    <main className="flex flex-1 flex-col items-center justify-center p-4">
+      <div className="mt-auto w-full max-w-sm space-y-6 rounded-3xl bg-white p-7 shadow-[0_4px_24px_-6px_rgb(15_23_42/0.10)] ring-1 ring-slate-100">
         <div className="text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG pequeno e estático */}
           <img src="/icons/icon.svg" alt="" width={64} height={64} className="mx-auto size-16 rounded-[18px] shadow-lg shadow-indigo-600/30" />
@@ -51,6 +52,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <Link href="/privacidade" className="underline">Política de Privacidade</Link>.
         </p>
       </div>
+      <Rodape className="mt-auto pt-8" />
     </main>
   );
 }

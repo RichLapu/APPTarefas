@@ -6,6 +6,7 @@ import { InstalarApp } from "@/components/instalar-app";
 import { RegistrarSW } from "@/components/registrar-sw";
 import { AoVivo } from "@/components/ao-vivo";
 import { BotaoTema } from "@/components/escolher-tema";
+import { Rodape } from "@/components/rodape";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -37,10 +38,13 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4 pb-24 md:pb-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4">
         <InstalarApp />
         {children}
       </main>
+
+      {/* espaço extra no celular para não ficar atrás da barra de baixo */}
+      <Rodape className="pb-24 md:pb-6" />
 
       <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-6 border-t border-slate-100 bg-white/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] text-xs md:hidden">
         <Link href="/" className="flex flex-col items-center py-2"><span className="text-xl">📋</span>Semana</Link>
