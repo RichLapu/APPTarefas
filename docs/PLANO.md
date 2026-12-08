@@ -33,7 +33,7 @@ App web (PWA) para um casal ou uma família dividir as tarefas domésticas da se
 ## Sugestões de melhoria (para decidir depois)
 
 - ~~**Tarefas recorrentes**~~ e ~~**Rodízio automático**~~ — feitos na fase 7.
-- **Perfil infantil**: tarefas mais simples e prêmios aprovados pelos pais.
+- ~~**Perfil infantil**~~ — descartado.
 - ~~**Recompensas personalizadas**~~ — feito na fase 4 (Prêmios do lar).
 - ~~**Placar semanal** com resumo no domingo por notificação~~ — feito na fase 8 (domingo, 20h).
 - ~~**Pedido de troca**~~ — feito na fase 9.
