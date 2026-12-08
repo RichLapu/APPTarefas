@@ -3,11 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-export type EstadoCompra = { erro?: string; ok?: number };
+type Resultado = { erro?: string };
 
-export async function adicionarItem(estado: EstadoCompra, form: FormData): Promise<EstadoCompra> {
-  const name = String(form.get("nome") ?? "").trim();
-  const quantity = String(form.get("quantidade") ?? "").trim() || null;
+export async function adicionarItem(nome: string, quantidade: string): Promise<Resultado> {
+  const name = nome.trim();
+  const quantity = quantidade.trim() || null;
   if (!name) return { erro: "Escreva o que precisa comprar." };
   if (name.length > 80) return { erro: "Nome muito longo (máx. 80)." };
   if (quantity && quantity.length > 30) return { erro: "Quantidade muito longa (máx. 30)." };
@@ -16,27 +16,26 @@ export async function adicionarItem(estado: EstadoCompra, form: FormData): Promi
   const { error } = await supabase.from("shopping_items").insert({ name, quantity });
   if (error) return { erro: "Não foi possível adicionar. Tente de novo." };
   revalidatePath("/compras");
-  // ok muda a cada item: o formulário usa isso para se limpar
-  return { ok: (estado.ok ?? 0) + 1 };
+  return {};
 }
 
-export async function marcarItem(form: FormData) {
+export async function marcarItem(id: string, marcar: boolean): Promise<Resultado> {
   const supabase = await createClient();
-  await supabase
-    .from("shopping_items")
-    .update({ checked: form.get("marcar") === "1" })
-    .eq("id", String(form.get("id")));
+  const { error } = await supabase.from("shopping_items").update({ checked: marcar }).eq("id", id);
   revalidatePath("/compras");
+  return error ? { erro: "Não foi possível salvar. Tente de novo." } : {};
 }
 
-export async function apagarItem(form: FormData) {
+export async function apagarItem(id: string): Promise<Resultado> {
   const supabase = await createClient();
-  await supabase.from("shopping_items").delete().eq("id", String(form.get("id")));
+  const { error } = await supabase.from("shopping_items").delete().eq("id", id);
   revalidatePath("/compras");
+  return error ? { erro: "Não foi possível remover. Tente de novo." } : {};
 }
 
-export async function limparComprados() {
+export async function limparComprados(): Promise<Resultado> {
   const supabase = await createClient();
-  await supabase.from("shopping_items").delete().eq("checked", true);
+  const { error } = await supabase.from("shopping_items").delete().eq("checked", true);
   revalidatePath("/compras");
+  return error ? { erro: "Não foi possível limpar. Tente de novo." } : {};
 }
