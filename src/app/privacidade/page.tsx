@@ -49,7 +49,7 @@ export default function Privacidade() {
         <Secao titulo="2. Quais dados tratamos">
           <ul className="list-disc space-y-1 pl-5">
             <li><strong>Conta:</strong> e-mail, nome e foto de perfil (quando você entra com Google ou GitHub) e senha (guardada apenas como hash, nunca em texto).</li>
-            <li><strong>Uso do app:</strong> tarefas que você cria, recebe ou conclui; datas, categorias e pontos; XP, nível, moedas, sequência, conquistas e prêmios resgatados.</li>
+            <li><strong>Uso do app:</strong> tarefas que você cria, recebe ou conclui (incluindo tarefas recorrentes e o rodízio de quem faz); datas, categorias e pontos; XP, nível, moedas, sequência, conquistas e prêmios resgatados.</li>
             <li><strong>Lar:</strong> o lar de que você participa, seu código de vínculo e os pedidos de vínculo enviados e recebidos.</li>
             <li><strong>Avatar:</strong> rosto, cor, acessório e moldura escolhidos.</li>
             <li><strong>Notificações:</strong> o histórico de avisos do app e, se você ativar, o endereço técnico de inscrição push do seu navegador e o nome do navegador.</li>

@@ -154,12 +154,15 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         <Link href={link({ semana: somarDias(semana, 7) })} className="btn-secundario px-3 py-1.5" aria-label="Próxima semana">›</Link>
       </div>
 
-      {membros.length > 1 && (
-        <div className="flex gap-2 text-sm">
+      <div className="flex items-center gap-2 text-sm">
+        {membros.length > 1 && (
+          <>
           <Link href={link({ quem: undefined })} className={`chip ${!soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Todas</Link>
           <Link href={link({ quem: "eu" })} className={`chip ${soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Minhas</Link>
-        </div>
-      )}
+          </>
+        )}
+        <Link href="/tarefas/recorrentes" className="chip ml-auto bg-white text-slate-600 ring-1 ring-slate-200 hover:text-blue-600">🔁 Recorrentes</Link>
+      </div>
 
       {(atrasadas?.length ?? 0) > 0 && (
         <section className="card space-y-3 !p-4 ring-red-100 sm:!p-5">

@@ -49,6 +49,7 @@ export function TarefaItem({ tarefa, responsavel, podeConcluir, atrasada }: Prop
           {atrasada && <span className="font-medium text-red-600">{dataCurta(tarefa.due_date)}</span>}
           {hora(tarefa.due_time) && <span>🕐 {hora(tarefa.due_time)}</span>}
           <span>+{tarefa.points} XP</span>
+          {tarefa.recurring_id && <span title="Tarefa recorrente">🔁</span>}
         </span>
       </Link>
 

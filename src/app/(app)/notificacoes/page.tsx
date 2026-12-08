@@ -21,6 +21,7 @@ type Notificacao = {
 const ICONES: Record<string, string> = {
   task_assigned: "📥",
   task_done: "✅",
+  recurring_created: "🔁",
   partner_request: "🤝",
   partner_accepted: "🏠",
   level_up: "⭐",

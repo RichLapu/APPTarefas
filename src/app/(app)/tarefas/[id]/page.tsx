@@ -43,6 +43,13 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
           {hora(tarefa.due_time) && ` às ${hora(tarefa.due_time)}`} · {tarefa.points} XP
         </p>
         {tarefa.description && <p className="whitespace-pre-wrap text-slate-600">{tarefa.description}</p>}
+        {tarefa.recurring_id && (
+          <p>
+            <Link href={`/tarefas/recorrentes/${tarefa.recurring_id}`} className="text-blue-600 hover:underline">
+              🔁 Faz parte de uma tarefa recorrente
+            </Link>
+          </p>
+        )}
         <p className="flex items-center gap-2 text-slate-500">
           Criada por {membro(tarefa.created_by) && <Avatar perfil={membro(tarefa.created_by)!} tamanho={20} />}
           {souAutor ? "você" : (membro(tarefa.created_by)?.display_name ?? "alguém")}

@@ -36,10 +36,54 @@ export type Tarefa = {
   status: "pending" | "done" | "cancelled";
   completed_at: string | null;
   completed_by: string | null;
+  recurring_id: string | null;
 };
 
 export const CAMPOS_TAREFA =
-  "id, created_by, assigned_to, title, description, category, points, due_date, due_time, status, completed_at, completed_by";
+  "id, created_by, assigned_to, title, description, category, points, due_date, due_time, status, completed_at, completed_by, recurring_id";
+
+// ---------- Tarefas recorrentes ----------
+// Dias no padrão ISO: 1 = segunda ... 7 = domingo.
+export const DIAS_SEMANA = [
+  { n: 1, curto: "Seg", letra: "S" },
+  { n: 2, curto: "Ter", letra: "T" },
+  { n: 3, curto: "Qua", letra: "Q" },
+  { n: 4, curto: "Qui", letra: "Q" },
+  { n: 5, curto: "Sex", letra: "S" },
+  { n: 6, curto: "Sáb", letra: "S" },
+  { n: 7, curto: "Dom", letra: "D" },
+] as const;
+
+export type Recorrente = {
+  id: string;
+  created_by: string;
+  title: string;
+  description: string | null;
+  category: string;
+  points: number;
+  due_time: string | null;
+  weekdays: number[];
+  interval_weeks: number;
+  rotation: string[];
+  start_date: string;
+  end_date: string | null;
+  active: boolean;
+};
+
+export const CAMPOS_RECORRENTE =
+  "id, created_by, title, description, category, points, due_time, weekdays, interval_weeks, rotation, start_date, end_date, active";
+
+export function descreverRepeticao(r: Pick<Recorrente, "weekdays" | "interval_weeks">) {
+  const dias = [...r.weekdays].sort((a, b) => a - b);
+  let quando: string;
+  if (dias.length === 7) quando = "Todo dia";
+  else if (dias.join() === "1,2,3,4,5") quando = "Dias úteis";
+  else if (dias.join() === "6,7") quando = "Fins de semana";
+  else quando = dias.map((d) => DIAS_SEMANA[d - 1].curto).join(", ");
+  if (r.interval_weeks === 2) quando += " · a cada 2 semanas";
+  else if (r.interval_weeks > 2) quando += ` · a cada ${r.interval_weeks} semanas`;
+  return quando;
+}
 
 // ---------- Datas (sempre no fuso do Brasil, mesmo com o servidor em UTC) ----------
 const FUSO = "America/Sao_Paulo";

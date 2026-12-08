@@ -26,6 +26,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <nav className="mx-auto hidden max-w-3xl gap-1 px-4 pb-2 text-sm font-medium md:flex">
           <Link href="/" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Semana</Link>
           <Link href="/tarefas/nova" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Nova tarefa</Link>
+          <Link href="/tarefas/recorrentes" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Recorrentes</Link>
           <Link href="/conquistas" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Conquistas</Link>
           <Link href="/premios" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Prêmios</Link>
           <Link href="/perfil" className="rounded-full px-3 py-1.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-600">Perfil</Link>

@@ -25,13 +25,13 @@ App web (PWA) para um casal ou uma família dividir as tarefas domésticas da se
 4. **Gamificação** — XP, níveis, conquistas, sequência de dias (streak), placar semanal do lar.
 5. **Perfil e avatar** — avatar simples (cor, emoji/rosto, acessórios desbloqueados por nível), estatísticas.
 6. **LGPD e publicação** — página de privacidade, exportar/excluir conta, deploy na Vercel.
+7. **Tarefas recorrentes** — regras semanais (dias da semana, a cada 1–4 semanas, início/fim opcionais) com rodízio entre os membros. O banco gera as tarefas das próximas 2 semanas ao criar/editar a regra e todo dia pelo `pg_cron`; editar refaz só as pendentes futuras, pausar/excluir remove as pendentes futuras e mantém o histórico.
 
 ## Sugestões de melhoria (para decidir depois)
 
-- **Tarefas recorrentes** (ex.: "lavar louça" toda segunda e quinta) — provavelmente o recurso mais útil no dia a dia.
-- **Rodízio automático** de tarefas recorrentes entre os membros.
+- ~~**Tarefas recorrentes**~~ e ~~**Rodízio automático**~~ — feitos na fase 7.
 - **Perfil infantil**: tarefas mais simples e prêmios aprovados pelos pais.
-- **Recompensas personalizadas**: o lar cadastra prêmios reais ("escolher o filme", "jantar fora") que custam pontos.
+- ~~**Recompensas personalizadas**~~ — feito na fase 4 (Prêmios do lar).
 - **Placar semanal** com resumo no domingo por notificação.
 - **Pedido de troca**: "pode fazer essa por mim?" com aceitar/recusar.
 - **Foto de comprovação** opcional ao concluir (Supabase Storage).
