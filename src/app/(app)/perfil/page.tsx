@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getEu, formatarCodigo, type Perfil } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { AtivarNotificacoes } from "@/components/ativar-notificacoes";
+import { EscolherTema } from "@/components/escolher-tema";
 import { cancelarPedido, removerMembro, responderPedido, sairDoLar } from "./actions";
 import { Estatisticas } from "./estatisticas";
 import { CompartilharCodigo, ExcluirConta, FormEntrarNoLar, FormNome, FormNomeLar } from "./formularios";
@@ -159,6 +160,12 @@ export default async function PerfilPage() {
       <section className="card space-y-3">
         <h2 className="font-semibold">Notificações no celular</h2>
         <AtivarNotificacoes chavePublica={(chavePublica as string | null) ?? null} />
+      </section>
+
+      <section className="card space-y-3">
+        <h2 className="font-semibold">🎨 Aparência</h2>
+        <EscolherTema />
+        <p className="text-xs text-slate-500">Fica salvo neste aparelho. &quot;Automático&quot; segue o tema do celular ou computador.</p>
       </section>
 
       <section className="card space-y-3">

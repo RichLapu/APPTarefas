@@ -48,3 +48,66 @@ body {
       linear-gradient(90deg, #3b82f6, #6366f1);
   }
 }
+
+/* =====================================================================
+   Modo escuro. O <html> recebe data-tema="escuro" (escolha salva no
+   aparelho ou tema do sistema). Em vez de espalhar "dark:" por todo
+   lado, remapeamos as cores do Tailwind: a escala slate é invertida e
+   os tons claros (blue-50, amber-50...) viram tons escuros.
+   ===================================================================== */
+html[data-tema="escuro"] {
+  color-scheme: dark;
+  --superficie: #131c2e;
+  --color-slate-50: #1a2436;
+  --color-slate-100: #1e293b;
+  --color-slate-200: #2b3850;
+  --color-slate-300: #3b4a63;
+  --color-slate-400: #7d8ba1;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #b4c0d0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-blue-50: #172554;
+  --color-blue-100: #1e3a8a;
+  --color-blue-200: #1e40af;
+  --color-blue-700: #93c5fd;
+  --color-blue-900: #dbeafe;
+  --color-amber-50: #2b2110;
+  --color-amber-100: #3d2e0f;
+  --color-amber-200: #5c4512;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-red-50: #2d1416;
+  --color-red-100: #45191c;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-emerald-50: #0f2a22;
+  --color-emerald-700: #6ee7b7;
+  --color-orange-50: #2e1a0e;
+  --color-violet-50: #241a3d;
+}
+
+html[data-tema="escuro"] body {
+  background-color: #0b1220;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+}
+
+/* superfícies que no claro são brancas */
+html[data-tema="escuro"] :is(.bg-white, .card, .btn-secundario, .btn-provedor, .input:focus) {
+  background-color: var(--superficie);
+}
+html[data-tema="escuro"] .bg-white\/80 { background-color: rgb(19 28 46 / 0.8); }
+html[data-tema="escuro"] .bg-white\/90 { background-color: rgb(19 28 46 / 0.9); }
+html[data-tema="escuro"] .hover\:bg-white:hover { background-color: var(--superficie); }
+
+/* textos coloridos com mais contraste sobre fundo escuro */
+html[data-tema="escuro"] .text-blue-600 { color: #60a5fa; }
+html[data-tema="escuro"] .text-blue-600\/80 { color: rgb(96 165 250 / 0.8); }
+html[data-tema="escuro"] .text-red-600 { color: #f87171; }
+html[data-tema="escuro"] .text-emerald-600 { color: #34d399; }
+html[data-tema="escuro"] .text-violet-600 { color: #a78bfa; }
+html[data-tema="escuro"] .text-orange-600 { color: #fb923c; }
+html[data-tema="escuro"] .hover\:text-blue-600:hover { color: #60a5fa; }

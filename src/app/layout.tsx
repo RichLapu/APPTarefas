@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lexend } from "next/font/google";
 import "./globals.css";
+import { SCRIPT_TEMA } from "@/lib/tema";
 
 const lexend = Lexend({ variable: "--font-lexend", subsets: ["latin"] });
 
@@ -20,7 +21,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${lexend.variable} h-full antialiased`}>
+    // suppressHydrationWarning: o script de tema muda data-tema antes do React hidratar
+    <html lang="pt-BR" className={`${lexend.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="min-h-full flex flex-col text-slate-900">{children}</body>
     </html>
   );
