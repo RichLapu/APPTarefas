@@ -65,42 +65,58 @@ export function ListaCompras({ itens, membros, eu }: { itens: Item[]; membros: M
   const faltam = lista.filter((i) => !i.checked);
   const comprados = lista.filter((i) => i.checked);
 
-  const linha = (i: Item) => (
-    <li key={i.id} className="flex items-center gap-2 rounded-2xl px-1 py-1 transition hover:bg-slate-50">
-      <button
-        type="button"
-        disabled={i.id.startsWith("novo-")}
-        onClick={() => fazer({ tipo: "marcar", id: i.id, marcar: !i.checked, eu }, () => marcarItem(i.id, !i.checked))}
-        className="flex min-w-0 flex-1 items-center gap-3 px-2 py-2 text-left"
-        aria-label={i.checked ? `Desmarcar ${i.name}` : `Marcar ${i.name} como comprado`}
+  const linha = (i: Item) => {
+    const novo = i.id.startsWith("novo-");
+    const marcar = () => {
+      if (novo) return;
+      fazer({ tipo: "marcar", id: i.id, marcar: !i.checked, eu }, () => marcarItem(i.id, !i.checked));
+    };
+    const autor = membro(i.checked ? i.checked_by : i.created_by);
+    // A linha inteira marca/desmarca; só o ✕ fica de fora.
+    return (
+      <li
+        key={i.id}
+        onClick={marcar}
+        className="flex cursor-pointer select-none items-center gap-2 rounded-2xl px-1 py-1 transition hover:bg-slate-50 active:scale-[0.99]"
       >
-        <span
-          className={`flex size-6 shrink-0 items-center justify-center rounded-lg border-2 text-sm font-bold transition ${
-            i.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300"
-          }`}
+        <button
+          type="button"
+          disabled={novo}
+          onClick={(e) => {
+            e.stopPropagation();
+            marcar();
+          }}
+          className="flex min-w-0 flex-1 items-center gap-3 px-2 py-2 text-left"
+          aria-label={i.checked ? `Desmarcar ${i.name}` : `Marcar ${i.name} como comprado`}
         >
-          {i.checked && "✓"}
-        </span>
-        <span className={`min-w-0 flex-1 truncate ${i.checked ? "text-slate-400 line-through" : ""}`}>
-          {i.name}
-          {i.quantity && <span className="ml-2 text-sm text-slate-500">{i.quantity}</span>}
-        </span>
-      </button>
-      {(() => {
-        const autor = membro(i.checked ? i.checked_by : i.created_by);
-        return autor && <Avatar perfil={autor} tamanho={22} />;
-      })()}
-      <button
-        type="button"
-        disabled={i.id.startsWith("novo-")}
-        onClick={() => fazer({ tipo: "apagar", id: i.id }, () => apagarItem(i.id))}
-        className="flex size-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-        aria-label={`Remover ${i.name}`}
-      >
-        ✕
-      </button>
-    </li>
-  );
+          <span
+            className={`flex size-6 shrink-0 items-center justify-center rounded-lg border-2 text-sm font-bold transition ${
+              i.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300"
+            }`}
+          >
+            {i.checked && "✓"}
+          </span>
+          <span className={`min-w-0 flex-1 truncate ${i.checked ? "text-slate-400 line-through" : ""}`}>
+            {i.name}
+            {i.quantity && <span className="ml-2 text-sm text-slate-500">{i.quantity}</span>}
+          </span>
+        </button>
+        {autor && <Avatar perfil={autor} tamanho={22} />}
+        <button
+          type="button"
+          disabled={novo}
+          onClick={(e) => {
+            e.stopPropagation();
+            fazer({ tipo: "apagar", id: i.id }, () => apagarItem(i.id));
+          }}
+          className="flex size-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+          aria-label={`Remover ${i.name}`}
+        >
+          ✕
+        </button>
+      </li>
+    );
+  };
 
   return (
     <>

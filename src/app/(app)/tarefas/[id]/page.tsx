@@ -41,7 +41,7 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
       </div>
 
       <ul>
-        <TarefaItem tarefa={tarefa} responsavel={membro(tarefa.assigned_to)} podeConcluir={podeConcluir} />
+        <TarefaItem tarefa={tarefa} responsavel={membro(tarefa.assigned_to)} podeConcluir={podeConcluir} detalhes={false} />
       </ul>
 
       <section className="card space-y-2 text-sm">
