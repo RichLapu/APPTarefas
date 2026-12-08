@@ -13,6 +13,7 @@ import {
   inicioDaSemana,
   nomeDoDia,
   dataPorExtenso,
+  responsaveisDe,
   somarDias,
   type Tarefa,
 } from "@/lib/tarefas";
@@ -38,7 +39,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     .gte("due_date", semana)
     .lte("due_date", fim)
     .neq("status", "cancelled")
-    .in("assigned_to", ids)
+    .overlaps("assignees", ids)
     .order("due_time", { ascending: true, nullsFirst: false })
     .order("created_at");
   let consultaAtrasadas = supabase
@@ -46,12 +47,12 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     .select(CAMPOS_TAREFA)
     .eq("status", "pending")
     .lt("due_date", hoje)
-    .in("assigned_to", ids)
+    .overlaps("assignees", ids)
     .order("due_date")
     .limit(20);
   if (soMinhas) {
-    consultaSemana = consultaSemana.eq("assigned_to", perfil.id);
-    consultaAtrasadas = consultaAtrasadas.eq("assigned_to", perfil.id);
+    consultaSemana = consultaSemana.contains("assignees", [perfil.id]);
+    consultaAtrasadas = consultaAtrasadas.contains("assignees", [perfil.id]);
   }
 
   const [{ data: tarefas }, { data: atrasadas }, { data: trocas }] = await Promise.all([
@@ -67,11 +68,12 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   ]);
 
   const membro = (id: string) => membros.find((m) => m.id === id);
-  const podeConcluir = (t: Tarefa) => t.created_by === perfil.id || t.assigned_to === perfil.id;
+  const podeConcluir = (t: Tarefa) => t.created_by === perfil.id || responsaveisDe(t).includes(perfil.id);
+  const membrosDe = (t: Tarefa) => responsaveisDe(t).map(membro).filter((m) => m !== undefined);
   const lista = tarefas ?? [];
   const feitas = lista.filter((t) => t.status === "done");
   const pontosPorMembro = membros
-    .map((m) => ({ m, pts: feitas.filter((t) => t.assigned_to === m.id).reduce((s, t) => s + t.points, 0) }))
+    .map((m) => ({ m, pts: feitas.filter((t) => responsaveisDe(t).includes(m.id)).reduce((s, t) => s + t.points, 0) }))
     .sort((a, b) => b.pts - a.pts);
 
   const inicioNivel = xpDoNivel(perfil.level);
@@ -196,7 +198,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           <h2 className="text-sm font-semibold text-red-600">⚠️ Atrasadas ({atrasadas!.length})</h2>
           <ul className="space-y-2">
             {atrasadas!.map((t) => (
-              <TarefaItem key={t.id} tarefa={t} responsavel={membro(t.assigned_to)} podeConcluir={podeConcluir(t)} atrasada />
+              <TarefaItem key={t.id} tarefa={t} responsaveis={membrosDe(t)} podeConcluir={podeConcluir(t)} atrasada />
             ))}
           </ul>
         </section>
@@ -222,7 +224,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
             {doDia.length > 0 ? (
               <ul className="space-y-2">
                 {doDia.map((t) => (
-                  <TarefaItem key={t.id} tarefa={t} responsavel={membros.length > 1 ? membro(t.assigned_to) : undefined} podeConcluir={podeConcluir(t)} />
+                  <TarefaItem key={t.id} tarefa={t} responsaveis={membros.length > 1 ? membrosDe(t) : []} podeConcluir={podeConcluir(t)} />
                 ))}
               </ul>
             ) : (

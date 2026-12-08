@@ -14,7 +14,8 @@ function lerFormulario(form: FormData) {
   const points = Number(form.get("pontos") ?? 10);
   const due_date = String(form.get("data") ?? "");
   const due_time = String(form.get("hora") ?? "") || null;
-  const assigned_to = String(form.get("responsavel") ?? "");
+  const responsaveis = [...new Set(form.getAll("responsavel").map(String).filter(Boolean))];
+  const [assigned_to, ...co_assignees] = responsaveis;
 
   if (!title) return { erro: "Dê um nome para a tarefa." };
   if (title.length > 120) return { erro: "Nome muito longo (máx. 120)." };
@@ -23,12 +24,14 @@ function lerFormulario(form: FormData) {
   if (!ehDataValida(due_date)) return { erro: "Escolha uma data." };
   if (due_time && !/^\d{2}:\d{2}$/.test(due_time)) return { erro: "Horário inválido." };
   if (!assigned_to) return { erro: "Escolha quem vai fazer." };
+  if (responsaveis.length > 10 || responsaveis.some((id) => !/^[0-9a-f-]{36}$/i.test(id)))
+    return { erro: "Responsáveis inválidos." };
 
-  return { dados: { title, description, category, points, due_date, due_time, assigned_to } };
+  return { dados: { title, description, category, points, due_date, due_time, assigned_to, co_assignees } };
 }
 
 function traduzir(msg: string) {
-  if (/row-level security/i.test(msg)) return "Você só pode criar tarefas para pessoas do seu lar.";
+  if (/row-level security|pessoas do seu lar/i.test(msg)) return "Você só pode criar tarefas para pessoas do seu lar.";
   return msg;
 }
 

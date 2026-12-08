@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getEu, getMembros } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { TarefaItem } from "@/components/tarefa-item";
-import { CAMPOS_TAREFA, categoria, dataLonga, hora, nomeDoDia, type Tarefa } from "@/lib/tarefas";
+import { CAMPOS_TAREFA, categoria, dataLonga, hora, nomeDoDia, responsaveisDe, type Tarefa } from "@/lib/tarefas";
 import { cancelarTroca, editarTarefa, excluirTarefa, responderTroca } from "../actions";
 import { PedirTroca } from "../pedir-troca";
 import { TarefaForm } from "../tarefa-form";
@@ -31,7 +31,13 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
 
   const membro = (uid: string | null) => membros.find((m) => m.id === uid);
   const souAutor = tarefa.created_by === perfil.id;
-  const podeConcluir = souAutor || tarefa.assigned_to === perfil.id;
+  const ids = responsaveisDe(tarefa);
+  const emConjunto = ids.length > 1;
+  const podeConcluir = souAutor || ids.includes(perfil.id);
+  const responsaveis = ids.map(membro).filter((m) => m !== undefined);
+  const nome = (uid: string) => (uid === perfil.id ? "você" : (membro(uid)?.display_name ?? "alguém"));
+  const nomes = (lista: string[]) =>
+    lista.length > 1 ? `${lista.slice(0, -1).map(nome).join(", ")} e ${nome(lista[lista.length - 1])}` : nome(lista[0]);
   const cat = categoria(tarefa.category);
 
   return (
@@ -41,7 +47,7 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
       </div>
 
       <ul>
-        <TarefaItem tarefa={tarefa} responsavel={membro(tarefa.assigned_to)} podeConcluir={podeConcluir} detalhes={false} />
+        <TarefaItem tarefa={tarefa} responsaveis={responsaveis} podeConcluir={podeConcluir} detalhes={false} />
       </ul>
 
       <section className="card space-y-2 text-sm">
@@ -57,6 +63,9 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
             </Link>
           </p>
         )}
+        {emConjunto && (
+          <p className="text-slate-600">👥 Em conjunto: {nomes(ids)}. Quando alguém marcar como feita, todos ganham os pontos.</p>
+        )}
         <p className="flex items-center gap-2 text-slate-500">
           Criada por {membro(tarefa.created_by) && <Avatar perfil={membro(tarefa.created_by)!} tamanho={20} />}
           {souAutor ? "você" : (membro(tarefa.created_by)?.display_name ?? "alguém")}
@@ -65,7 +74,7 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
           <p className="text-emerald-700">
             ✓ Marcada como feita por{" "}
             {tarefa.completed_by === perfil.id ? "você" : (membro(tarefa.completed_by)?.display_name ?? "alguém")}
-            {" "}· +{tarefa.points} XP para {tarefa.assigned_to === perfil.id ? "você" : (membro(tarefa.assigned_to)?.display_name ?? "o responsável")}
+            {" "}· +{tarefa.points} XP para {nomes(ids)}
           </p>
         )}
       </section>
@@ -101,7 +110,7 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
         </section>
       )}
 
-      {!troca && tarefa.status === "pending" && tarefa.assigned_to === perfil.id && membros.length > 1 && (
+      {!troca && !emConjunto && tarefa.status === "pending" && tarefa.assigned_to === perfil.id && membros.length > 1 && (
         <PedirTroca tarefaId={tarefa.id} outros={membros.filter((m) => m.id !== perfil.id)} />
       )}
 

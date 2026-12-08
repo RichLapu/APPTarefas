@@ -27,6 +27,7 @@ export type Tarefa = {
   id: string;
   created_by: string;
   assigned_to: string;
+  co_assignees: string[]; // outros responsáveis (tarefa em conjunto)
   title: string;
   description: string | null;
   category: string;
@@ -40,7 +41,12 @@ export type Tarefa = {
 };
 
 export const CAMPOS_TAREFA =
-  "id, created_by, assigned_to, title, description, category, points, due_date, due_time, status, completed_at, completed_by, recurring_id";
+  "id, created_by, assigned_to, co_assignees, title, description, category, points, due_date, due_time, status, completed_at, completed_by, recurring_id";
+
+// Todos os responsáveis da tarefa (o principal primeiro).
+export function responsaveisDe(t: Pick<Tarefa, "assigned_to" | "co_assignees">) {
+  return [t.assigned_to, ...(t.co_assignees ?? [])];
+}
 
 // ---------- Tarefas recorrentes ----------
 // Dias no padrão ISO: 1 = segunda ... 7 = domingo.

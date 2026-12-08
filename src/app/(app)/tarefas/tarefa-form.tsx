@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { Avatar } from "@/components/avatar";
 import type { Membro } from "@/lib/dados";
-import { CATEGORIAS, DIFICULDADES, type Tarefa } from "@/lib/tarefas";
+import { CATEGORIAS, DIFICULDADES, responsaveisDe, type Tarefa } from "@/lib/tarefas";
 import type { EstadoTarefa } from "./actions";
 
 type Props = {
@@ -16,14 +16,19 @@ type Props = {
 
 export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) {
   const [estado, action, pending] = useActionState(acao, {});
-  const [responsavel, setResponsavel] = useState(tarefa?.assigned_to ?? euId);
+  // Ordem importa: o primeiro escolhido é o responsável principal.
+  const [responsaveis, setResponsaveis] = useState<string[]>(tarefa ? responsaveisDe(tarefa) : [euId]);
+  const alternar = (id: string) =>
+    setResponsaveis((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
   const [cat, setCat] = useState(tarefa?.category ?? "limpeza");
   const [pontos, setPontos] = useState(tarefa?.points ?? 10);
 
   return (
     <form action={action} className="space-y-5">
       {tarefa && <input type="hidden" name="id" value={tarefa.id} />}
-      <input type="hidden" name="responsavel" value={responsavel} />
+      {responsaveis.map((id) => (
+        <input key={id} type="hidden" name="responsavel" value={id} />
+      ))}
       <input type="hidden" name="categoria" value={cat} />
       <input type="hidden" name="pontos" value={pontos} />
 
@@ -42,15 +47,18 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
 
       {membros.length > 1 && (
         <fieldset>
-          <legend className="text-sm font-medium">Quem vai fazer?</legend>
+          <legend className="text-sm font-medium">
+            Quem vai fazer? <span className="font-normal text-slate-400">(pode escolher mais de um)</span>
+          </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {membros.map((m) => (
               <button
                 type="button"
                 key={m.id}
-                onClick={() => setResponsavel(m.id)}
+                onClick={() => alternar(m.id)}
+                aria-pressed={responsaveis.includes(m.id)}
                 className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm ring-1 ${
-                  responsavel === m.id ? "bg-blue-600 text-white ring-blue-600" : "bg-white ring-slate-200"
+                  responsaveis.includes(m.id) ? "bg-blue-600 text-white ring-blue-600" : "bg-white ring-slate-200"
                 }`}
               >
                 <Avatar perfil={m} tamanho={28} />
@@ -58,6 +66,11 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
               </button>
             ))}
           </div>
+          {responsaveis.length > 1 && (
+            <p className="mt-2 text-xs text-slate-500">
+              👥 Tarefa em conjunto: quando alguém marcar como feita, todos ganham os pontos.
+            </p>
+          )}
         </fieldset>
       )}
 
@@ -113,7 +126,7 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
 
       {estado.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{estado.erro}</p>}
 
-      <button disabled={pending} className="btn-primario w-full">
+      <button disabled={pending || responsaveis.length === 0} className="btn-primario w-full">
         {pending ? "Salvando..." : tarefa ? "Salvar alterações" : "Criar tarefa"}
       </button>
     </form>

@@ -9,14 +9,15 @@ import { categoria, dataCurta, hora, type Tarefa } from "@/lib/tarefas";
 
 type Props = {
   tarefa: Tarefa;
-  responsavel?: Membro;
+  /** quem vai fazer (vários = tarefa em conjunto); vazio esconde os avatares */
+  responsaveis?: Membro[];
   podeConcluir: boolean;
   atrasada?: boolean;
   /** mostra a seta que abre a página da tarefa (padrão: sim) */
   detalhes?: boolean;
 };
 
-export function TarefaItem({ tarefa, responsavel, podeConcluir, atrasada, detalhes = true }: Props) {
+export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, detalhes = true }: Props) {
   const [feita, setFeita] = useOptimistic(tarefa.status === "done");
   const [pendente, startTransition] = useTransition();
   const cat = categoria(tarefa.category);
@@ -65,7 +66,20 @@ export function TarefaItem({ tarefa, responsavel, podeConcluir, atrasada, detalh
         </span>
       </div>
 
-      {responsavel && <Avatar perfil={responsavel} tamanho={28} />}
+      {responsaveis.length > 0 && (
+        <span className="flex shrink-0 -space-x-2" title={responsaveis.map((m) => m.display_name).join(", ")}>
+          {responsaveis.slice(0, 3).map((m) => (
+            <span key={m.id} className="rounded-full ring-2 ring-white">
+              <Avatar perfil={m} tamanho={28} />
+            </span>
+          ))}
+          {responsaveis.length > 3 && (
+            <span className="flex size-7 items-center justify-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600 ring-2 ring-white">
+              +{responsaveis.length - 3}
+            </span>
+          )}
+        </span>
+      )}
 
       {detalhes && (
         <Link
