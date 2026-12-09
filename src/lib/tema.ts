@@ -7,6 +7,6 @@ export const SCRIPT_TEMA = `(function(){try{
 var k=${JSON.stringify(CHAVE_TEMA)},m=window.matchMedia("(prefers-color-scheme: dark)");
 function ap(){var t=localStorage.getItem(k)||"auto";var e=t==="escuro"||(t==="auto"&&m.matches);
 document.documentElement.dataset.tema=e?"escuro":"claro";
-var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=e?"#0b1220":"#2563eb";}
+var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=e?"#0b0b0b":"#f8f8f8";}
 ap();m.addEventListener("change",ap);window.__aplicarTema=ap;
 }catch(_){}})();`;

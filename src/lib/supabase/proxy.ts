@@ -1,7 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const ROTAS_PUBLICAS = ["/login", "/auth", "/privacidade", "/manifest.webmanifest", "/sw.js"];
+const ROTAS_PUBLICAS = [
+  "/login", "/auth", "/privacidade", "/manifest.webmanifest", "/sw.js",
+  // prévia do visual com dados de exemplo: só no ambiente de desenvolvimento
+  ...(process.env.NODE_ENV === "development" ? ["/visual"] : []),
+];
 
 // Renova a sessão do usuário a cada requisição e mantém os cookies em dia.
 export async function updateSession(request: NextRequest) {

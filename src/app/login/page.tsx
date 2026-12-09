@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <div className="mt-auto w-full max-w-sm space-y-6 rounded-3xl bg-white p-7 shadow-[0_4px_24px_-6px_rgb(15_23_42/0.10)] ring-1 ring-slate-100">
         <div className="text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG pequeno e estático */}
-          <img src="/icons/icon.svg" alt="" width={64} height={64} className="mx-auto size-16 rounded-[18px] shadow-lg shadow-indigo-600/30" />
+          <img src="/icons/icon.svg" alt="" width={64} height={64} className="mx-auto size-16 rounded-[18px]" />
           <h1 className="mt-3 text-2xl font-bold tracking-tight">Nossas Tarefas</h1>
           <p className="text-sm text-slate-500">As tarefas da casa, divididas e com pontos.</p>
         </div>

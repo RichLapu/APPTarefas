@@ -48,7 +48,7 @@ export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, 
         disabled={!podeConcluir || pendente}
         aria-label={feita ? `Marcar "${tarefa.title}" como não feita` : `Marcar "${tarefa.title}" como feita`}
         className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-sm transition ${
-          feita ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300 hover:border-emerald-500"
+          feita ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 hover:border-blue-600"
         } disabled:cursor-not-allowed`}
       >
         {feita && "✓"}

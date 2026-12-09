@@ -166,8 +166,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       <div className="flex items-center gap-2 text-sm">
         {membros.length > 1 && (
           <>
-          <Link href={link({ quem: undefined })} className={`chip ${!soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Todas</Link>
-          <Link href={link({ quem: "eu" })} className={`chip ${soMinhas ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>Minhas</Link>
+          <Link href={link({ quem: undefined })} className={`chip ${!soMinhas ? "bg-slate-900 text-(--fundo)" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"}`}>Todas</Link>
+          <Link href={link({ quem: "eu" })} className={`chip ${soMinhas ? "bg-slate-900 text-(--fundo)" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"}`}>Minhas</Link>
           </>
         )}
         <Link href="/tarefas/recorrentes" className="chip ml-auto bg-white text-slate-600 ring-1 ring-slate-200 hover:text-blue-600">🔁 Recorrentes</Link>

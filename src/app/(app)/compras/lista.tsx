@@ -91,7 +91,7 @@ export function ListaCompras({ itens, membros, eu }: { itens: Item[]; membros: M
         >
           <span
             className={`flex size-6 shrink-0 items-center justify-center rounded-lg border-2 text-sm font-bold transition ${
-              i.checked ? "border-emerald-500 bg-emerald-500 text-white" : "border-slate-300"
+              i.checked ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300"
             }`}
           >
             {i.checked && "✓"}
