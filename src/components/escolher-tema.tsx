@@ -1,12 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Moon, MonitorSmartphone, Sun, type LucideIcon } from "lucide-react";
 import { CHAVE_TEMA, type Tema } from "@/lib/tema";
 
-const OPCOES: { id: Tema; nome: string; icone: string }[] = [
-  { id: "auto", nome: "Automático", icone: "🌓" },
-  { id: "claro", nome: "Claro", icone: "☀️" },
-  { id: "escuro", nome: "Escuro", icone: "🌙" },
+const OPCOES: { id: Tema; nome: string; Icone: LucideIcon }[] = [
+  { id: "auto", nome: "Automático", Icone: MonitorSmartphone },
+  { id: "claro", nome: "Claro", Icone: Sun },
+  { id: "escuro", nome: "Escuro", Icone: Moon },
 ];
 
 // Avisa quem mostra o tema quando a escolha muda ou o <html> troca de tema
@@ -52,7 +53,7 @@ export function EscolherTema() {
             tema === o.id ? "bg-blue-50 font-semibold text-blue-700 ring-2 ring-blue-500" : "bg-white text-slate-600 ring-slate-200"
           }`}
         >
-          <span className="block text-xl">{o.icone}</span>
+          <o.Icone size={20} strokeWidth={1.75} className="mx-auto mb-1" aria-hidden />
           {o.nome}
         </button>
       ))}
@@ -69,12 +70,12 @@ export function BotaoTema() {
     <button
       type="button"
       onClick={() => escolher(escuro ? "claro" : "escuro")}
-      className="flex size-9 items-center justify-center rounded-full text-xl transition hover:bg-slate-100"
+      className="flex size-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
       aria-label={escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
       title={escuro ? "Tema claro" : "Tema escuro"}
     >
       {/* antes de hidratar não sabemos o tema: evita mostrar o ícone errado */}
-      <span className={atual ? "" : "invisible"}>{escuro ? "☀️" : "🌙"}</span>
+      <span className={atual ? "" : "invisible"}>{escuro ? <Sun size={19} strokeWidth={1.75} /> : <Moon size={19} strokeWidth={1.75} />}</span>
     </button>
   );
 }

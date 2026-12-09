@@ -22,7 +22,7 @@ export default async function ComprasPage() {
   return (
     <>
       <section className="card space-y-1">
-        <h1 className="text-lg font-bold">🛒 Lista de compras</h1>
+        <h1 className="text-lg font-bold">Lista de compras</h1>
         <p className="text-sm text-slate-500">
           {membros.length > 1
             ? "Compartilhada com o lar: o que alguém adiciona ou marca aparece para todos."

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CalendarDays, Gift, Plus, ShoppingCart, Trophy, UserRound, type LucideIcon } from "lucide-react";
 
 const TOPO = [
   { href: "/", nome: "Semana" },
@@ -13,13 +14,13 @@ const TOPO = [
   { href: "/perfil", nome: "Perfil" },
 ];
 
-const BAIXO = [
-  { href: "/", nome: "Semana", icone: "📋" },
-  { href: "/tarefas/nova", nome: "Nova", icone: "➕" },
-  { href: "/compras", nome: "Compras", icone: "🛒" },
-  { href: "/conquistas", nome: "Conquistas", icone: "🏆" },
-  { href: "/premios", nome: "Prêmios", icone: "🎁" },
-  { href: "/perfil", nome: "Perfil", icone: "👤" },
+const BAIXO: { href: string; nome: string; Icone: LucideIcon }[] = [
+  { href: "/", nome: "Semana", Icone: CalendarDays },
+  { href: "/tarefas/nova", nome: "Nova", Icone: Plus },
+  { href: "/compras", nome: "Compras", Icone: ShoppingCart },
+  { href: "/conquistas", nome: "Conquistas", Icone: Trophy },
+  { href: "/premios", nome: "Prêmios", Icone: Gift },
+  { href: "/perfil", nome: "Perfil", Icone: UserRound },
 ];
 
 // A rota mais específica que bate com o endereço é a atual
@@ -53,7 +54,7 @@ export function NavBaixo() {
     >
       {BAIXO.map((i) => (
         <Link key={i.href} href={i.href} className="nav-baixo" aria-current={atual === i.href ? "page" : undefined}>
-          <span className="nav-icone" aria-hidden>{i.icone}</span>
+          <span className="nav-icone" aria-hidden><i.Icone size={21} strokeWidth={atual === i.href ? 2.1 : 1.75} /></span>
           {i.nome}
         </Link>
       ))}

@@ -20,7 +20,7 @@ export function PedirTroca({ tarefaId, outros }: { tarefaId: string; outros: Mem
 
   return (
     <form action={action} className="card space-y-3">
-      <h2 className="font-semibold">🤝 Pode fazer essa por mim?</h2>
+      <h2 className="font-semibold">Pode fazer essa por mim?</h2>
       <input type="hidden" name="tarefa" value={tarefaId} />
       <input type="hidden" name="para" value={para} />
       <div className="flex flex-wrap gap-2">

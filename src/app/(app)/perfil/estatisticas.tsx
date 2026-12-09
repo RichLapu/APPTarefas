@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { categoria } from "@/lib/tarefas";
+import { IconeCategoria } from "@/components/icone-categoria";
 
 type Stats = {
   total: number;
@@ -61,7 +62,7 @@ export async function Estatisticas() {
           const c = categoria(cat);
           return (
             <div key={cat} className="flex items-center gap-2 text-sm">
-              <span className="w-28 shrink-0 truncate">{c.emoji} {c.nome}</span>
+              <span className="flex w-28 shrink-0 items-center gap-1.5 truncate"><IconeCategoria id={c.id} tamanho={14} />{c.nome}</span>
               <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                 <span className="block h-full rounded-full bg-blue-500" style={{ width: `${(n / maxCat) * 100}%` }} />
               </span>

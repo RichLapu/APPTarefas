@@ -5,6 +5,7 @@ import { Avatar } from "@/components/avatar";
 import type { Membro } from "@/lib/dados";
 import { CATEGORIAS, DIAS_SEMANA, DIFICULDADES, type Recorrente } from "@/lib/tarefas";
 import type { EstadoRecorrente } from "./actions";
+import { IconeCategoria } from "@/components/icone-categoria";
 
 type Props = {
   acao: (estado: EstadoRecorrente, form: FormData) => Promise<EstadoRecorrente>;
@@ -172,7 +173,7 @@ export function RecorrenteForm({ acao, membros, euId, hoje, regra }: Props) {
               onClick={() => setCat(c.id)}
               className={`rounded-lg px-2 py-2 text-sm ring-1 ${cat === c.id ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white ring-slate-200"}`}
             >
-              <span className="block text-xl">{c.emoji}</span>
+              <IconeCategoria id={c.id} tamanho={20} className="mx-auto mb-1" />
               {c.nome}
             </button>
           ))}

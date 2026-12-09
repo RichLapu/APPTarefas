@@ -1,5 +1,6 @@
 import { Moeda } from "@/components/moeda";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, CircleAlert, Flame, Handshake, House, Plus, Repeat2, Target, Trophy } from "lucide-react";
 import { getEu, getMembros, xpDoNivel } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
 import { TarefaItem } from "@/components/tarefa-item";
@@ -89,103 +90,76 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     return str ? `/?${str}` : "/";
   };
 
+  const sequencia = sequenciaAtual(perfil, hoje);
+  const pctSemana = lista.length ? Math.round((feitas.length / lista.length) * 100) : 0;
+  const primeiroNome = perfil.display_name.split(" ")[0];
+
   return (
     <>
-      <section className="card space-y-4">
-        <div className="flex items-center gap-4">
-          <Link href="/perfil/avatar" aria-label="Editar avatar"><Avatar perfil={perfil} tamanho={52} /></Link>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Olá, {perfil.display_name.split(" ")[0]}!</h1>
-            <p className="text-sm text-slate-500">{dataPorExtenso(hoje)}</p>
-          </div>
+      {/* Cabeçalho tipográfico: sem card, o nome e o nível respiram */}
+      <section className="flex items-start justify-between gap-4 pt-2">
+        <div className="min-w-0">
+          <p className="text-sm text-slate-500 first-letter:uppercase">{dataPorExtenso(hoje)}</p>
+          <h1 className="mt-1 text-[2rem] font-semibold leading-tight tracking-tight">Olá, {primeiroNome}</h1>
         </div>
-        <Link href="/conquistas" className="block rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:bg-slate-50">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-amber-100 text-sm">⭐</span>
-              <span className="text-sm font-bold uppercase tracking-wide">Nível {perfil.level}</span>
-              <span className="hidden text-xs text-slate-500 sm:inline">· {tituloDoNivel(perfil.level)}</span>
-            </span>
-            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-600">
-              {perfil.xp - inicioNivel} / {proximo - inicioNivel} XP
-            </span>
-          </div>
-          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200">
-            <div className="barra-xp" style={{ width: `${Math.max(progresso, 3)}%` }} />
-          </div>
+        <Link href="/perfil/avatar" aria-label="Editar avatar" className="shrink-0 rounded-full transition hover:scale-105">
+          <Avatar perfil={perfil} tamanho={52} />
         </Link>
       </section>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <div className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
-          <span className="icone-tile bg-blue-50 text-blue-600">🎯</span>
-          <span>
-            <span className="block text-xs text-slate-500">Semana</span>
-            <span className="block text-lg font-bold sm:text-xl">{lista.length ? Math.round((feitas.length / lista.length) * 100) : 0}%</span>
+      <Link href="/conquistas" className="card block !p-4 sm:!p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-sm">
+            <span className="font-semibold">Nível {perfil.level}</span>
+            <span className="text-slate-500"> · {tituloDoNivel(perfil.level)}</span>
+          </span>
+          <span className="text-xs text-slate-500">
+            <span className="font-medium text-slate-900">{perfil.xp - inicioNivel}</span> / {proximo - inicioNivel} XP
           </span>
         </div>
-        <Link href="/conquistas" className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
-          <span className="icone-tile bg-orange-50 text-orange-600">🔥</span>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+          <div className="barra-xp" style={{ width: `${Math.max(progresso, 3)}%` }} />
+        </div>
+        <div className="mt-4 grid grid-cols-3 divide-x divide-(--linha) border-t border-(--linha) pt-4 text-center">
           <span>
-            <span className="block text-xs text-slate-500">Sequência</span>
-            <span className="block text-lg font-bold sm:text-xl">
-              {sequenciaAtual(perfil, hoje)} {sequenciaAtual(perfil, hoje) === 1 ? "dia" : "dias"}
-            </span>
+            <span className="flex items-center justify-center gap-1.5 text-xs text-slate-500"><Target size={13} strokeWidth={2} aria-hidden />Semana</span>
+            <span className="mt-1 block text-xl font-semibold tracking-tight">{pctSemana}%</span>
           </span>
-        </Link>
-        <Link href="/premios" className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
-          <span className="icone-tile bg-amber-50"><Moeda className="text-2xl" /></span>
           <span>
-            <span className="block text-xs text-slate-500">Moedas</span>
-            <span className="block text-lg font-bold sm:text-xl">{perfil.coins}</span>
+            <span className="flex items-center justify-center gap-1.5 text-xs text-slate-500"><Flame size={13} strokeWidth={2} className="text-orange-600" aria-hidden />Sequência</span>
+            <span className="mt-1 block text-xl font-semibold tracking-tight">{sequencia} {sequencia === 1 ? "dia" : "dias"}</span>
           </span>
-        </Link>
-      </div>
+          <span>
+            <span className="flex items-center justify-center gap-1.5 text-xs text-slate-500"><Moeda className="text-[13px]" />Moedas</span>
+            <span className="mt-1 block text-xl font-semibold tracking-tight">{perfil.coins}</span>
+          </span>
+        </div>
+      </Link>
 
       {!perfil.household_id && (
-        <section className="card border-l-4 border-blue-500">
-          <h2 className="font-semibold">Monte o seu lar</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Por enquanto você só cria tarefas para você. Conecte-se com quem mora com você para dividir.
-          </p>
-          <Link href="/perfil" className="btn-primario mt-3">Conectar agora</Link>
+        <section className="card flex items-center gap-4 !p-4 sm:!p-5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600"><House size={19} strokeWidth={1.75} aria-hidden /></span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-semibold">Monte o seu lar</h2>
+            <p className="text-sm text-slate-500">Conecte-se com quem mora com você para dividir as tarefas.</p>
+          </div>
+          <Link href="/perfil" className="btn-primario shrink-0 !px-4">Conectar</Link>
         </section>
       )}
 
-      <div className="flex items-center justify-between gap-2">
-        <Link href={link({ semana: somarDias(semana, -7) })} className="btn-secundario px-3 py-1.5" aria-label="Semana anterior">‹</Link>
-        <div className="text-center">
-          <div className="font-semibold">{dataLonga(semana)} – {dataLonga(fim)}</div>
-          {semana !== inicioDaSemana(hoje) && (
-            <Link href={link({ semana: inicioDaSemana(hoje) })} className="text-xs text-blue-600">voltar para hoje</Link>
-          )}
-        </div>
-        <Link href={link({ semana: somarDias(semana, 7) })} className="btn-secundario px-3 py-1.5" aria-label="Próxima semana">›</Link>
-      </div>
-
-      <div className="flex items-center gap-2 text-sm">
-        {membros.length > 1 && (
-          <>
-          <Link href={link({ quem: undefined })} className={`chip ${!soMinhas ? "bg-slate-900 text-(--fundo)" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"}`}>Todas</Link>
-          <Link href={link({ quem: "eu" })} className={`chip ${soMinhas ? "bg-slate-900 text-(--fundo)" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"}`}>Minhas</Link>
-          </>
-        )}
-        <Link href="/tarefas/recorrentes" className="chip ml-auto bg-white text-slate-600 ring-1 ring-slate-200 hover:text-blue-600">🔁 Recorrentes</Link>
-      </div>
-
       {(trocas?.length ?? 0) > 0 && (
-        <section className="card space-y-2 !p-4 ring-2 ring-amber-200 sm:!p-5">
-          <h2 className="text-sm font-semibold text-amber-700">🤝 Pedidos de troca para você</h2>
-          <ul className="space-y-1">
+        <section className="space-y-2">
+          <h2 className="flex items-center gap-2 px-1 text-sm font-semibold text-amber-700"><Handshake size={16} strokeWidth={2} aria-hidden />Pedidos de troca para você</h2>
+          <ul className="lista">
             {trocas!.filter((t) => t.task).map((t) => (
               <li key={t.id}>
-                <Link href={`/tarefas/${t.task!.id}`} className="flex items-center gap-2 rounded-xl p-2 text-sm hover:bg-amber-50">
-                  {membro(t.requester_id) && <Avatar perfil={membro(t.requester_id)!} tamanho={24} />}
-                  <span className="flex-1">
-                    <strong>{membro(t.requester_id)?.display_name.split(" ")[0] ?? "Alguém"}</strong> pediu: {t.task!.title}
+                <Link href={`/tarefas/${t.task!.id}`} className="flex items-center gap-3 px-4 py-3 text-sm transition hover:bg-slate-50">
+                  {membro(t.requester_id) && <Avatar perfil={membro(t.requester_id)!} tamanho={26} />}
+                  <span className="min-w-0 flex-1">
+                    <strong className="font-semibold">{membro(t.requester_id)?.display_name.split(" ")[0] ?? "Alguém"}</strong> pediu: {t.task!.title}
                     <span className="text-slate-400"> · {dataCurta(t.task!.due_date)}</span>
                   </span>
-                  <span className="text-amber-700">Responder ›</span>
+                  <ChevronRight size={18} strokeWidth={1.75} className="text-slate-400" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -193,10 +167,43 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         </section>
       )}
 
+      {/* Semana e filtro; scroll={false} mantém a posição da página */}
+      <section className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div className="flex items-center gap-2">
+          <Link href={link({ semana: somarDias(semana, -7) })} scroll={false} className="botao-icone" aria-label="Semana anterior">
+            <ChevronLeft size={18} strokeWidth={1.75} />
+          </Link>
+          <div className="min-w-32 text-center">
+            <div className="text-[15px] font-semibold tracking-tight">{dataLonga(semana)} – {dataLonga(fim)}</div>
+            {semana !== inicioDaSemana(hoje) ? (
+              <Link href={link({ semana: inicioDaSemana(hoje) })} scroll={false} className="text-xs font-medium text-blue-600 hover:underline">Voltar para hoje</Link>
+            ) : (
+              <div className="text-xs text-slate-500">Esta semana</div>
+            )}
+          </div>
+          <Link href={link({ semana: somarDias(semana, 7) })} scroll={false} className="botao-icone" aria-label="Próxima semana">
+            <ChevronRight size={18} strokeWidth={1.75} />
+          </Link>
+        </div>
+        <div className="flex items-center gap-2">
+          {membros.length > 1 && (
+            <nav className="segmentos" aria-label="Filtrar tarefas">
+              <Link href={link({ quem: undefined })} scroll={false} aria-current={!soMinhas ? "page" : undefined}>Todas</Link>
+              <Link href={link({ quem: "eu" })} scroll={false} aria-current={soMinhas ? "page" : undefined}>Minhas</Link>
+            </nav>
+          )}
+          <Link href="/tarefas/recorrentes" className="botao-icone" aria-label="Tarefas recorrentes" title="Tarefas recorrentes">
+            <Repeat2 size={18} strokeWidth={1.75} />
+          </Link>
+        </div>
+      </section>
+
       {(atrasadas?.length ?? 0) > 0 && (
-        <section className="card space-y-3 !p-4 ring-red-100 sm:!p-5">
-          <h2 className="text-sm font-semibold text-red-600">⚠️ Atrasadas ({atrasadas!.length})</h2>
-          <ul className="space-y-2">
+        <section className="space-y-2">
+          <h2 className="flex items-center gap-2 px-1 text-sm font-semibold text-red-600">
+            <CircleAlert size={16} strokeWidth={2} aria-hidden />Atrasadas <span className="font-normal text-slate-400">{atrasadas!.length}</span>
+          </h2>
+          <ul className="lista">
             {atrasadas!.map((t) => (
               <TarefaItem key={t.id} tarefa={t} responsaveis={membrosDe(t)} podeConcluir={podeConcluir(t)} atrasada />
             ))}
@@ -208,52 +215,65 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         const doDia = lista.filter((t) => t.due_date === dia);
         const ehHoje = dia === hoje;
         const passado = dia < hoje;
+        const feitasDia = doDia.filter((t) => t.status === "done").length;
         return (
-          <section
-            key={dia}
-            className={`card space-y-3 !p-4 sm:!p-5 ${ehHoje ? "ring-2 ring-blue-200" : ""} ${passado ? "!bg-slate-50 !shadow-none" : ""}`}
-          >
-            <div className="flex items-center justify-between">
-              <h2 className={`text-sm font-semibold ${ehHoje ? "text-blue-600" : passado ? "text-slate-400" : ""}`}>
-                {ehHoje ? "Hoje" : nomeDoDia(dia)} <span className="font-normal text-slate-400">· {dataCurta(dia)}</span>
+          <section key={dia} className={`space-y-2 ${passado && !doDia.length ? "opacity-60" : ""}`}>
+            <div className="flex items-center justify-between px-1">
+              <h2 className="flex items-baseline gap-2 text-sm">
+                {ehHoje && <span className="size-2 self-center rounded-full bg-blue-600" aria-hidden />}
+                <span className={`font-semibold first-letter:uppercase ${ehHoje ? "text-blue-600" : passado ? "text-slate-500" : ""}`}>
+                  {ehHoje ? "Hoje" : nomeDoDia(dia)}
+                </span>
+                <span className="text-slate-400">{dataCurta(dia)}</span>
+                {doDia.length > 0 && <span className="text-xs text-slate-400">· {feitasDia}/{doDia.length}</span>}
               </h2>
               {!passado && (
-                <Link href={`/tarefas/nova?data=${dia}`} className="chip !py-0.5 !text-xs text-blue-600 ring-1 ring-blue-100 hover:bg-blue-50">+ adicionar</Link>
+                <Link
+                  href={`/tarefas/nova?data=${dia}`}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-slate-500 transition hover:bg-white hover:text-slate-900"
+                  aria-label={`Adicionar tarefa em ${ehHoje ? "hoje" : nomeDoDia(dia)}`}
+                >
+                  <Plus size={14} strokeWidth={2} aria-hidden />Adicionar
+                </Link>
               )}
             </div>
             {doDia.length > 0 ? (
-              <ul className="space-y-2">
+              <ul className={`lista ${ehHoje ? "!border-blue-200" : ""}`}>
                 {doDia.map((t) => (
                   <TarefaItem key={t.id} tarefa={t} responsaveis={membros.length > 1 ? membrosDe(t) : []} podeConcluir={podeConcluir(t)} />
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-400">{ehHoje ? "Nada para hoje 🎉" : "Sem tarefas"}</p>
+              <p className="rounded-[1.5rem] border border-dashed border-slate-200 px-4 py-3 text-sm text-slate-400">
+                {ehHoje ? "Nada para hoje. Aproveite." : "Sem tarefas"}
+              </p>
             )}
           </section>
         );
       })}
 
       {membros.length > 1 && (
-        <section className="card space-y-2">
-          <h2 className="font-semibold">🏆 Placar da semana</h2>
-          {pontosPorMembro.map(({ m, pts }, i) => (
-            <div key={m.id} className="flex items-center gap-3 text-sm">
-              <span className="w-5 text-center">{["🥇", "🥈", "🥉"][i] ?? i + 1}</span>
-              <Avatar perfil={m} tamanho={28} />
-              <span className="flex-1">{m.display_name}</span>
-              <span className="font-semibold">{pts} XP</span>
-            </div>
-          ))}
+        <section className="space-y-2 pt-2">
+          <h2 className="flex items-center gap-2 px-1 text-sm font-semibold"><Trophy size={16} strokeWidth={2} className="text-amber-600" aria-hidden />Placar da semana</h2>
+          <ol className="lista">
+            {pontosPorMembro.map(({ m, pts }, i) => (
+              <li key={m.id} className="flex items-center gap-3 px-4 py-3 text-sm">
+                <span className={`w-5 text-center font-semibold ${i === 0 ? "text-amber-600" : "text-slate-400"}`}>{i + 1}</span>
+                <Avatar perfil={m} tamanho={28} />
+                <span className="flex-1 font-medium">{m.display_name}</span>
+                <span className="font-semibold">{pts} <span className="font-normal text-slate-500">XP</span></span>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 
       <Link
         href={`/tarefas/nova${hoje >= semana && hoje <= fim ? "" : `?data=${semana}`}`}
-        className="fixed bottom-20 right-4 z-10 flex size-14 items-center justify-center rounded-full bg-blue-600 text-3xl text-white shadow-lg hover:bg-blue-700 md:bottom-8 md:right-8"
+        className="fixed bottom-24 right-4 z-10 flex size-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_10px_30px_-8px_rgb(31_107_58/0.6)] transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 active:scale-95 md:bottom-8 md:right-8"
         aria-label="Nova tarefa"
       >
-        +
+        <Plus size={26} strokeWidth={2} />
       </Link>
     </>
   );

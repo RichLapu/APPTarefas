@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 import { getEu, getMembros } from "@/lib/dados";
-import { CAMPOS_RECORRENTE, categoria, descreverRepeticao, hoje, hora, type Recorrente } from "@/lib/tarefas";
+import { CAMPOS_RECORRENTE, descreverRepeticao, hoje, hora, type Recorrente } from "@/lib/tarefas";
 import { editarRecorrente, excluirRecorrente } from "../actions";
 import { RecorrenteForm } from "../recorrente-form";
 
@@ -27,7 +27,6 @@ export default async function RecorrentePage({ params }: PageProps<"/tarefas/rec
 
   const minha = regra.created_by === perfil.id;
   const autor = membros.find((m) => m.id === regra.created_by);
-  const cat = categoria(regra.category);
 
   return (
     <>
@@ -36,7 +35,7 @@ export default async function RecorrentePage({ params }: PageProps<"/tarefas/rec
       </div>
 
       <section className="card space-y-2 text-sm">
-        <h1 className="text-lg font-bold">{cat.emoji} {regra.title}</h1>
+        <h1 className="text-lg font-bold">{regra.title}</h1>
         <p>
           🔁 {descreverRepeticao(regra)}
           {hora(regra.due_time) && ` às ${hora(regra.due_time)}`} · {regra.points} XP

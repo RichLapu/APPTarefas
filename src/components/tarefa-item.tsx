@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useOptimistic, useTransition } from "react";
+import { Check, ChevronRight, Clock3, Repeat2, UsersRound } from "lucide-react";
 import { alternarConclusao } from "@/app/(app)/tarefas/actions";
 import { Avatar } from "@/components/avatar";
+import { IconeCategoria } from "@/components/icone-categoria";
 import type { Membro } from "@/lib/dados";
-import { categoria, dataCurta, hora, type Tarefa } from "@/lib/tarefas";
+import { dataCurta, hora, type Tarefa } from "@/lib/tarefas";
 
 type Props = {
   tarefa: Tarefa;
@@ -17,10 +19,12 @@ type Props = {
   detalhes?: boolean;
 };
 
+// Uma linha de tarefa dentro de uma lista agrupada (<ul className="lista">).
+// A linha inteira marca/desmarca; a seta à direita abre os detalhes.
 export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, detalhes = true }: Props) {
   const [feita, setFeita] = useOptimistic(tarefa.status === "done");
   const [pendente, startTransition] = useTransition();
-  const cat = categoria(tarefa.category);
+  const emConjunto = (tarefa.co_assignees?.length ?? 0) > 0;
 
   function alternar() {
     if (!podeConcluir || pendente) return;
@@ -30,14 +34,13 @@ export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, 
     });
   }
 
-  // O card inteiro marca/desmarca; a seta à direita abre os detalhes.
   return (
     <li
       onClick={alternar}
       title={podeConcluir ? undefined : "Só quem criou ou quem vai fazer pode marcar"}
-      className={`flex select-none items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_2px_12px_-4px_rgb(15_23_42/0.08)] ring-1 ring-slate-100 transition ${
-        podeConcluir ? "cursor-pointer active:scale-[0.99]" : ""
-      } ${feita ? "opacity-60" : podeConcluir ? "hover:ring-blue-200" : ""}`}
+      className={`group flex select-none items-center gap-3 bg-white px-3.5 py-3 transition-colors duration-200 sm:px-4 ${
+        podeConcluir ? "cursor-pointer hover:bg-slate-50 active:bg-slate-100" : ""
+      }`}
     >
       <button
         type="button"
@@ -47,22 +50,27 @@ export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, 
         }}
         disabled={!podeConcluir || pendente}
         aria-label={feita ? `Marcar "${tarefa.title}" como não feita` : `Marcar "${tarefa.title}" como feita`}
-        className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-sm transition ${
-          feita ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 hover:border-blue-600"
+        className={`flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] transition duration-200 ${
+          feita ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 group-hover:border-blue-600"
         } disabled:cursor-not-allowed`}
       >
-        {feita && "✓"}
+        <Check size={14} strokeWidth={3} className={`transition duration-200 ${feita ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} aria-hidden />
       </button>
 
+      <IconeCategoria id={tarefa.category} tamanho={16} comFundo className={feita ? "opacity-50" : ""} />
+
       <div className="min-w-0 flex-1">
-        <span className={`block truncate font-medium ${feita ? "line-through" : ""}`}>
-          {cat.emoji} {tarefa.title}
+        <span className={`block truncate text-[15px] font-medium transition-colors ${feita ? "text-slate-400 line-through decoration-slate-300" : "text-slate-900"}`}>
+          {tarefa.title}
         </span>
-        <span className="flex gap-2 text-xs text-slate-500">
+        <span className="mt-0.5 flex items-center gap-2.5 text-xs text-slate-500">
           {atrasada && <span className="font-medium text-red-600">{dataCurta(tarefa.due_date)}</span>}
-          {hora(tarefa.due_time) && <span>🕐 {hora(tarefa.due_time)}</span>}
-          <span>+{tarefa.points} XP</span>
-          {tarefa.recurring_id && <span title="Tarefa recorrente">🔁</span>}
+          {hora(tarefa.due_time) && (
+            <span className="inline-flex items-center gap-1"><Clock3 size={12} strokeWidth={2} aria-hidden />{hora(tarefa.due_time)}</span>
+          )}
+          <span>{tarefa.points} XP</span>
+          {emConjunto && <span className="inline-flex items-center gap-1" title="Tarefa em conjunto"><UsersRound size={12} strokeWidth={2} aria-hidden />juntos</span>}
+          {tarefa.recurring_id && <Repeat2 size={13} strokeWidth={2} aria-label="Tarefa recorrente" />}
         </span>
       </div>
 
@@ -70,11 +78,11 @@ export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, 
         <span className="flex shrink-0 -space-x-2" title={responsaveis.map((m) => m.display_name).join(", ")}>
           {responsaveis.slice(0, 3).map((m) => (
             <span key={m.id} className="rounded-full ring-2 ring-white">
-              <Avatar perfil={m} tamanho={28} />
+              <Avatar perfil={m} tamanho={26} />
             </span>
           ))}
           {responsaveis.length > 3 && (
-            <span className="flex size-7 items-center justify-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600 ring-2 ring-white">
+            <span className="flex size-[26px] items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600 ring-2 ring-white">
               +{responsaveis.length - 3}
             </span>
           )}
@@ -85,10 +93,10 @@ export function TarefaItem({ tarefa, responsaveis = [], podeConcluir, atrasada, 
         <Link
           href={`/tarefas/${tarefa.id}`}
           onClick={(e) => e.stopPropagation()}
-          className="-my-2 -mr-2 flex size-9 shrink-0 items-center justify-center rounded-full text-xl text-slate-400 transition hover:bg-slate-100 hover:text-blue-600"
+          className="-my-2 -mr-1.5 flex size-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-900"
           aria-label={`Ver detalhes de "${tarefa.title}"`}
         >
-          ›
+          <ChevronRight size={18} strokeWidth={1.75} />
         </Link>
       )}
     </li>

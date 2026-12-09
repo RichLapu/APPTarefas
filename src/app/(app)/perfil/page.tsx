@@ -151,7 +151,7 @@ export default async function PerfilPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">📊 Suas estatísticas</h2>
+        <h2 className="font-semibold">Suas estatísticas</h2>
         <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-slate-100" />}>
           <Estatisticas />
         </Suspense>
@@ -163,13 +163,13 @@ export default async function PerfilPage() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">🎨 Aparência</h2>
+        <h2 className="font-semibold">Aparência</h2>
         <EscolherTema />
         <p className="text-xs text-slate-500">Fica salvo neste aparelho. &quot;Automático&quot; segue o tema do celular ou computador.</p>
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">🔒 Privacidade e dados</h2>
+        <h2 className="font-semibold">Privacidade e dados</h2>
         <p className="text-sm text-slate-600">
           Seus dados são usados só para o app funcionar. Veja a{" "}
           <Link href="/privacidade" className="text-blue-600 hover:underline">Política de Privacidade</Link>.

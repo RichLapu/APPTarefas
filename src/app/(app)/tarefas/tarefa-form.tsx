@@ -5,6 +5,7 @@ import { Avatar } from "@/components/avatar";
 import type { Membro } from "@/lib/dados";
 import { CATEGORIAS, DIFICULDADES, responsaveisDe, type Tarefa } from "@/lib/tarefas";
 import type { EstadoTarefa } from "./actions";
+import { IconeCategoria } from "@/components/icone-categoria";
 
 type Props = {
   acao: (estado: EstadoTarefa, form: FormData) => Promise<EstadoTarefa>;
@@ -95,7 +96,7 @@ export function TarefaForm({ acao, membros, euId, dataInicial, tarefa }: Props) 
               onClick={() => setCat(c.id)}
               className={`rounded-lg px-2 py-2 text-sm ring-1 ${cat === c.id ? "bg-blue-50 ring-2 ring-blue-500" : "bg-white ring-slate-200"}`}
             >
-              <span className="block text-xl">{c.emoji}</span>
+              <IconeCategoria id={c.id} tamanho={20} className="mx-auto mb-1" />
               {c.nome}
             </button>
           ))}

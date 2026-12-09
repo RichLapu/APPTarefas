@@ -67,7 +67,7 @@ export default async function ConquistasPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-semibold">🏅 Conquistas</h2>
+        <h2 className="font-semibold">Conquistas</h2>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {(catalogo ?? []).map((c) => {
             const em = desbloqueadas.get(c.code);
@@ -104,7 +104,7 @@ export default async function ConquistasPage() {
 
       {(doLar?.length ?? 0) > 1 && (
         <section className="card space-y-2">
-          <h2 className="font-semibold">👑 Ranking do lar (todos os tempos)</h2>
+          <h2 className="font-semibold">Ranking do lar (todos os tempos)</h2>
           {doLar!.map((m, i) => (
             <div key={m.id} className="flex items-center gap-3 text-sm">
               <span className="w-5 text-center">{["🥇", "🥈", "🥉"][i] ?? i + 1}</span>

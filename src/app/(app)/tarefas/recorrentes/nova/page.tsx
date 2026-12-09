@@ -18,7 +18,7 @@ export default async function NovaRecorrente() {
     <section className="card space-y-4">
       <div className="flex items-center gap-3">
         <Link href="/tarefas/recorrentes" className="text-slate-500" aria-label="Voltar">←</Link>
-        <h1 className="text-lg font-bold">🔁 Nova tarefa recorrente</h1>
+        <h1 className="text-lg font-bold">Nova tarefa recorrente</h1>
       </div>
       <RecorrenteForm acao={criarRecorrente} membros={membros} euId={perfil.id} hoje={await hoje()} />
     </section>

@@ -13,6 +13,7 @@ import {
   type Recorrente,
 } from "@/lib/tarefas";
 import { alternarAtiva } from "./actions";
+import { IconeCategoria } from "@/components/icone-categoria";
 
 // Página por usuário: pode esperar os dados (mostra o loading.tsx).
 export const instant = false;
@@ -52,7 +53,7 @@ export default async function RecorrentesPage() {
       <section className="card space-y-1">
         <div className="flex items-center gap-3">
           <Link href="/" className="text-slate-500" aria-label="Voltar">←</Link>
-          <h1 className="text-lg font-bold">🔁 Tarefas recorrentes</h1>
+          <h1 className="text-lg font-bold">Tarefas recorrentes</h1>
         </div>
         <p className="text-sm text-slate-500">
           Tarefas que se repetem toda semana. O app agenda as próximas duas semanas sozinho
@@ -77,7 +78,7 @@ export default async function RecorrentesPage() {
             return (
               <li key={r.id} className={`card space-y-3 !p-4 sm:!p-5 ${r.active ? "" : "opacity-60"}`}>
                 <div className="flex items-start gap-3">
-                  <span className="icone-tile bg-slate-50">{cat.emoji}</span>
+                  <IconeCategoria id={cat.id} tamanho={18} comFundo />
                   <div className="min-w-0 flex-1">
                     <Link href={`/tarefas/recorrentes/${r.id}`} className="block truncate font-semibold hover:text-blue-600">
                       {r.title}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Bell } from "lucide-react";
 import { Suspense } from "react";
 import { getEu } from "@/lib/dados";
 import { Avatar } from "@/components/avatar";
@@ -23,7 +24,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           </Link>
           <div className="flex items-center gap-2">
             <BotaoTema />
-            <Suspense fallback={<span className="flex size-9 items-center justify-center text-xl">🔔</span>}>
+            <Suspense fallback={<span className="flex size-9 items-center justify-center text-slate-600"><Bell size={19} strokeWidth={1.75} /></span>}>
               <Sininho />
             </Suspense>
             <Suspense fallback={<span className="size-9 animate-pulse rounded-full bg-slate-200" />}>
@@ -68,8 +69,8 @@ async function Sininho() {
     .eq("user_id", perfil.id)
     .is("read_at", null);
   return (
-    <Link href="/notificacoes" className="relative flex size-9 items-center justify-center rounded-full text-xl transition hover:bg-slate-100" aria-label={`Notificações${count ? ` (${count} ${count === 1 ? "nova" : "novas"})` : ""}`}>
-      🔔
+    <Link href="/notificacoes" className="relative flex size-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900" aria-label={`Notificações${count ? ` (${count} ${count === 1 ? "nova" : "novas"})` : ""}`}>
+      <Bell size={19} strokeWidth={1.75} />
       {!!count && (
         <span className="absolute -right-1 -top-0.5 min-w-5 rounded-full bg-red-500 px-1 text-center text-[11px] font-bold leading-5 text-white">
           {count > 9 ? "9+" : count}

@@ -46,13 +46,13 @@ export default async function TarefaPage({ params }: PageProps<"/tarefas/[id]">)
         <Link href={`/?semana=${tarefa.due_date}`} className="text-slate-500" aria-label="Voltar">← Voltar</Link>
       </div>
 
-      <ul>
+      <ul className="lista">
         <TarefaItem tarefa={tarefa} responsaveis={responsaveis} podeConcluir={podeConcluir} detalhes={false} />
       </ul>
 
       <section className="card space-y-2 text-sm">
         <p>
-          {cat.emoji} {cat.nome} · {nomeDoDia(tarefa.due_date)}, {dataLonga(tarefa.due_date)}
+          {cat.nome} · {nomeDoDia(tarefa.due_date)}, {dataLonga(tarefa.due_date)}
           {hora(tarefa.due_time) && ` às ${hora(tarefa.due_time)}`} · {tarefa.points} XP
         </p>
         {tarefa.description && <p className="whitespace-pre-wrap text-slate-600">{tarefa.description}</p>}

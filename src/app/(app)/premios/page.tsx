@@ -79,7 +79,7 @@ export default async function PremiosPage() {
       )}
 
       <section className="space-y-2">
-        <h2 className="font-semibold">🎁 Loja</h2>
+        <h2 className="font-semibold">Loja</h2>
         {(premios ?? []).length === 0 && <p className="text-sm text-slate-500">Nenhum prêmio ainda. Crie o primeiro abaixo!</p>}
         <ul className="space-y-2">
           {(premios ?? []).map((p) => (

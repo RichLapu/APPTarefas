@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Bell } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { BotaoTema } from "@/components/escolher-tema";
 import { NavBaixo } from "@/components/navegacao";
@@ -28,7 +29,7 @@ export default function Visual() {
             <img src="/icons/icon.svg" alt="" width={32} height={32} className="size-8 rounded-[10px]" />
             Nossas Tarefas
           </span>
-          <div className="flex items-center gap-2"><BotaoTema /><span className="flex size-9 items-center justify-center text-xl">🔔</span><Avatar perfil={ana} tamanho={36} /></div>
+          <div className="flex items-center gap-2"><BotaoTema /><span className="flex size-9 items-center justify-center text-slate-600"><Bell size={19} strokeWidth={1.75} /></span><Avatar perfil={ana} tamanho={36} /></div>
         </div>
         <nav className="mx-auto hidden max-w-3xl gap-1 px-4 pb-2.5 text-sm font-medium md:flex">
           <a className="nav-topo" aria-current="page">Semana</a><a className="nav-topo">Nova tarefa</a><a className="nav-topo">Compras</a><a className="nav-topo">Conquistas</a><a className="nav-topo">Perfil</a>
@@ -36,62 +37,56 @@ export default function Visual() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 p-4">
-        <section className="card space-y-4">
-          <div className="flex items-center gap-4">
-            <Avatar perfil={ana} tamanho={52} />
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Olá, Ana!</h1>
-              <p className="text-sm text-slate-500">quarta-feira, 9 de dezembro</p>
-            </div>
+        <section className="flex items-start justify-between gap-4 pt-2">
+          <div className="min-w-0">
+            <p className="text-sm text-slate-500">Quarta-feira, 9 de dezembro</p>
+            <h1 className="mt-1 text-[2rem] font-semibold leading-tight tracking-tight">Olá, Ana</h1>
           </div>
-          <a href="#" className="block rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition hover:bg-slate-50">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-amber-100 text-sm">⭐</span>
-                <span className="text-sm font-bold uppercase tracking-wide">Nível 4</span>
-              </span>
-              <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-600">70 / 200 XP</span>
-            </div>
-            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200"><div className="barra-xp" style={{ width: "35%" }} /></div>
-          </a>
+          <Avatar perfil={ana} tamanho={52} />
         </section>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          {[["🎯", "Semana", "60%", "bg-blue-50 text-blue-600"], ["🔥", "Sequência", "3 dias", "bg-orange-50 text-orange-600"], ["🪙", "Moedas", "30", "bg-amber-50"]].map(([i, n, v, c]) => (
-            <a href="#" key={n} className="card flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:p-4">
-              <span className={`icone-tile ${c}`}>{i}</span>
-              <span><span className="block text-xs text-slate-500">{n}</span><span className="block text-lg font-bold sm:text-xl">{v}</span></span>
-            </a>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2 text-sm">
-          <a className="chip bg-slate-900 text-(--fundo)">Todas</a>
-          <a className="chip bg-white text-slate-600 ring-1 ring-slate-200">Minhas</a>
-          <a className="chip ml-auto bg-white text-slate-600 ring-1 ring-slate-200">🔁 Recorrentes</a>
-        </div>
-
-        <section className="card space-y-3 !p-4 ring-2 ring-blue-200 sm:!p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-blue-600">Hoje <span className="font-normal text-slate-400">· 09/12</span></h2>
-            <span className="chip !min-h-0 !py-0.5 !text-xs text-blue-600 ring-1 ring-blue-100">+ adicionar</span>
+        <a href="#" className="card block !p-4 sm:!p-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-sm"><span className="font-semibold">Nível 4</span><span className="text-slate-500"> · Organizada</span></span>
+            <span className="text-xs text-slate-500"><span className="font-medium text-slate-900">70</span> / 200 XP</span>
           </div>
-          <ul className="space-y-2">
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="barra-xp" style={{ width: "35%" }} /></div>
+          <div className="mt-4 grid grid-cols-3 divide-x divide-(--linha) border-t border-(--linha) pt-4 text-center">
+            {[["Semana", "60%"], ["Sequência", "3 dias"], ["Moedas", "30"]].map(([n, v]) => (
+              <span key={n}><span className="block text-xs text-slate-500">{n}</span><span className="mt-1 block text-xl font-semibold tracking-tight">{v}</span></span>
+            ))}
+          </div>
+        </a>
+
+        <section className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex items-center gap-2">
+            <a className="botao-icone">‹</a>
+            <div className="min-w-32 text-center"><div className="text-[15px] font-semibold tracking-tight">7 dez – 13 dez</div><div className="text-xs text-slate-500">Esta semana</div></div>
+            <a className="botao-icone">›</a>
+          </div>
+          <nav className="segmentos"><a aria-current="page">Todas</a><a>Minhas</a></nav>
+        </section>
+
+        <section className="space-y-2">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="flex items-baseline gap-2 text-sm"><span className="size-2 self-center rounded-full bg-blue-600" /><span className="font-semibold text-blue-600">Hoje</span><span className="text-slate-400">09/12</span><span className="text-xs text-slate-400">· 1/3</span></h2>
+            <span className="text-xs font-medium text-slate-500">+ Adicionar</span>
+          </div>
+          <ul className="lista !border-blue-200">
             <TarefaItem tarefa={t("1", "Lavar a louça do jantar", { due_time: "20:00:00", category: "cozinha" })} responsaveis={[ana]} podeConcluir={false} />
             <TarefaItem tarefa={t("2", "Arrumar o quarto", { co_assignees: ["b"], points: 20 })} responsaveis={[ana, bia]} podeConcluir={false} />
-            <TarefaItem tarefa={t("3", "Regar as plantas", { status: "done" })} responsaveis={[bia]} podeConcluir={false} />
+            <TarefaItem tarefa={t("3", "Regar as plantas", { status: "done", category: "jardim", recurring_id: "r" })} responsaveis={[bia]} podeConcluir={false} />
           </ul>
+        </section>
+        <section className="space-y-2">
+          <div className="flex items-center justify-between px-1"><h2 className="flex items-baseline gap-2 text-sm"><span className="font-semibold">Quinta-feira</span><span className="text-slate-400">10/12</span></h2></div>
+          <p className="rounded-[1.5rem] border border-dashed border-slate-200 px-4 py-3 text-sm text-slate-400">Sem tarefas</p>
         </section>
 
         <section className="card space-y-4">
           <h2 className="font-semibold">Formulário</h2>
           <label className="block"><span className="text-sm font-medium">O que precisa ser feito?</span><input className="input" placeholder="Ex.: Lavar a louça do jantar" /></label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block min-w-0"><span className="text-sm font-medium">Dia</span><input type="date" className="input" defaultValue="2026-12-09" /></label>
-            <label className="block min-w-0"><span className="text-sm font-medium">Horário</span><input type="time" className="input" /></label>
-          </div>
           <div className="flex gap-2"><button className="btn-secundario flex-1">Cancelar</button><button className="btn-primario flex-1">Criar tarefa</button></div>
-          <p className="rotulo">Rótulo de seção</p>
         </section>
       </main>
       <Rodape className="pb-24 md:pb-6" />
